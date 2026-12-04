@@ -92,21 +92,23 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .keys{font-size:14px;opacity:.8;text-align:center;margin:14px 0 0}
 @media (pointer:coarse),(max-width:600px){.keys{display:none}}
 @media (max-width:600px){
- .wrap{padding:8px 8px calc(100px + env(safe-area-inset-bottom))}
+ .wrap{padding:8px 8px 0;min-height:100dvh;height:100dvh;display:flex;flex-direction:column}
+ main.wrap>.machine{flex:none}
  .top{display:none}
  .machine{grid-template-columns:auto 60px;grid-template-areas:"s l" "s r";justify-content:center;align-content:start;padding:6px;gap:6px;border-radius:16px}
- .screen{width:min(calc(100vw - 112px),calc((100dvh - 130px - env(safe-area-inset-bottom))*9/20));align-self:start}
+ .screen{width:min(calc(100vw - 112px),calc((100dvh - 150px - env(safe-area-inset-bottom))*9/20));align-self:start}
  .pane{gap:6px}
  .box{padding:5px 3px;border-radius:10px}.lab{font-size:10px;margin-bottom:1px;text-align:center}
  .left .stats{gap:4px;text-align:center}.stats .opt{display:none}.stats b{font-size:13px}
  .mute2{display:block;width:100%;height:32px;border:0;border-radius:10px;background:var(--panel);color:var(--soft);font-size:16px}
  .bag{gap:4px}
- .pad{gap:6px;padding:8px 8px calc(10px + env(safe-area-inset-bottom))}
- .pad button{font-size:24px;white-space:nowrap;padding:0;height:72px;border-radius:18px}
+ .pad{position:static;flex:1 1 auto;min-height:86px;max-height:190px;align-items:stretch;gap:6px;margin:8px -8px 0;padding:6px 8px calc(10px + env(safe-area-inset-bottom));box-shadow:none}
+ .pad button{font-size:clamp(24px,7vw,32px);white-space:nowrap;padding:0;height:auto;min-height:70px;border-radius:18px}
  .pad button[data-act=hold]{font-size:17px}
  .slot{flex-direction:column;justify-content:center;gap:0;min-height:0;padding:3px 0;font-size:13px;line-height:1.1}.slot canvas{width:22px;height:22px}.slot small{display:none}.bag .lab{display:none}
  #next{max-height:100px;width:auto!important;margin:0 auto}#hold{max-height:30px;width:auto!important;margin:0 auto}
 }
+@media (max-width:600px) and (max-height:700px){.mute2{display:none!important}#next{max-height:78px}.left .stats{gap:2px}.stats b{font-size:12px}.slot canvas{width:18px;height:18px}.slot{font-size:12px;padding:2px 0}}
 </style>
 </head>
 <body>
