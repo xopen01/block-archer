@@ -130,7 +130,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
  <div class="help-in">
   <h2>도움말</h2>
   <h3>목표</h3>
-  <p>괴물에게 납치된 귀엽순이(1~30판)와 예쁜순이(31~60판)를 구하고, 100판까지 함께 집으로 돌아가는 이야기예요. 판마다 보석을 모두 깨면 클리어! 보너스 게임을 잘할수록 구출이 빨라져서, 매번 완벽하게 하면 20판 만에 구할 수 있어요.</p><p>정해진 블록 수 안에 줄을 꽉 채워 지우면서 바닥에 박힌 보석을 모두 깨면 스테이지 클리어예요. 3판마다 보스전이 있고, 100판을 깨면 완주! 30판까지는 쉽고 아이템도 넉넉해요. 31판부터 진짜 실력 싸움!</p>
+  <p>괴물에게 납치된 귀엽순이(1~30판)와 예쁜순이(31~60판)를 구하고, 100판까지 함께 집으로 돌아가는 이야기예요. 판마다 보석을 모두 깨면 클리어! 보너스 게임에서 80% 이상 해내면 구출이 1판, 절반 이상이면 반 판 앞당겨져요. 매번 잘하면 15판 만에도 구할 수 있어요!</p><p>정해진 블록 수 안에 줄을 꽉 채워 지우면서 바닥에 박힌 보석을 모두 깨면 스테이지 클리어예요. 3판마다 보스전이 있고, 100판을 깨면 완주! 30판까지는 쉽고 아이템도 넉넉해요. 31판부터 진짜 실력 싸움!</p>
   <h3>조작</h3>
   <table>
    <tr><td>◀ ▶</td><td>옆으로 이동 (꾹 누르면 계속)</td></tr>
@@ -221,12 +221,15 @@ const cv=$('board'),cx=cv.getContext('2d'),hc=$('hold'),hx=hc.getContext('2d'),n
 function fit(c,w,h){const d=Math.min(window.devicePixelRatio||1,2);c.width=w*d;c.height=h*d;c.getContext('2d').setTransform(d,0,0,d,0,0)}
 fit(cv,W,H);fit(ar,W,H);fit(hc,120,70);fit(nc,120,230);
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const SH={I3:[[0,0,0],[1,1,1],[0,0,0]],V3:[[1,0],[1,1]],T4:[[0,1,0],[1,1,1],[0,0,0]],O4:[[1,1],[1,1]],L4:[[0,0,1],[1,1,1],[0,0,0]],U5:[[1,0,1],[1,1,1],[0,0,0]],P5:[[1,1,0],[1,1,0],[1,0,0]]};
-const GEM='#59e0ff',STONE='#8a8f96',BOSS_COL=['#7b4bd1','#4f7d66','#d1443a'],NEWS={3:'첫 보스 등장!',6:'돌 마왕: 블록을 돌로 굳혀요',9:'성난 보스: 공격이 잦아요',10:'돌 블록 등장! 줄로는 안 깨지고 아이템으로 깨요',20:'공중에도 보석이 박혀 있어요',31:'여기부터 진짜 실력! 단단한 보석, 빠듯한 블록 수',40:'괴물이 더 작아지고 빨라져요'},COL={I3:'#c9774a',V3:'#8fb35a',T4:'#d9a441',O4:'#5b8fb0',L4:'#b5655f',U5:'#4fa39a',P5:'#a8875a'},JUNK='#6d6257';
+const SH={D1:[[1]],D2:[[0,0],[1,1]],I3:[[0,0,0],[1,1,1],[0,0,0]],V3:[[1,0],[1,1]],T4:[[0,1,0],[1,1,1],[0,0,0]],O4:[[1,1],[1,1]],L4:[[0,0,1],[1,1,1],[0,0,0]],U5:[[1,0,1],[1,1,1],[0,0,0]],P5:[[1,1,0],[1,1,0],[1,0,0]]};
+const GEM='#59e0ff',STONE='#8a8f96',BOSS_COL=['#7b4bd1','#4f7d66','#d1443a'],NEWS={3:'첫 보스 등장!',6:'돌 마왕: 블록을 돌로 굳혀요',9:'성난 보스: 공격이 잦아요',10:'돌 블록 등장! 줄로는 안 깨지고 아이템으로 깨요',20:'공중에도 보석이 박혀 있어요',31:'여기부터 진짜 실력! 단단한 보석, 빠듯한 블록 수',40:'괴물이 더 작아지고 빨라져요'},COL={D1:'#d98fb0',D2:'#9aa7c7',I3:'#c9774a',V3:'#8fb35a',T4:'#d9a441',O4:'#5b8fb0',L4:'#b5655f',U5:'#4fa39a',P5:'#a8875a'},JUNK='#6d6257';
 const ITEMS=['bomb','rain','plane'],NAME={bomb:'펑!',rain:'색깔 싹!',plane:'비행기 출동!'},KOR={bomb:'폭탄',rain:'색깔',plane:'비행기'};
 let board,cur,hold,canHold,queue,bag,score,lines,level,best=0,state='title',busy=false,acc=0,lockT=0,lockN=0,shake=0,since=0,muted=false;
 let parts=[],floats=[],planes=[],flash=[],inv={bomb:0,rain:0,plane:0},pendingArch=false,gT=0,arch=null,dropped=0,autoLeft=0,stageLines=0,pendingStage=false,stype='gem',bossKind=0,bossHP=0,bossMax=0,bossT=0,bossFx=0,combo=0,feverG=0,feverT=0,pidSeq=0,stageUsed=0,stageLimit=0,ammo=2,shots=[],target=null,targetDirty=true,targetAge=0,riseT=0,aimCol=-1,aimT=0;
 const AMMO_MAX=3,FINAL=100,BONUS_STEP=500;const EASY=30;let progress=0;const CH_END=[30,60,100],CH_NAME=['귀엽순이','예쁜순이','집'],HIT_STEP=1/6,CRIT_STEP=1/4;function chOf(lv){return lv<=30?0:lv<=60?1:2}
+function bonusAdvance(f){const adv=f>=.8?1:f>=.5?.5:f>=.25?.25:0;progress+=adv;return adv}
+function advTxt(a){return a>=1?'🎉 구출이 1판 앞당겨졌어요!':a>=.5?'구출이 반 판 앞당겨졌어요!':a>0?'구출이 조금 앞당겨졌어요.':''}
+function rescueLeftTxt(){const lv=level||1,r=Math.max(0,CH_END[chOf(lv)]-Math.max(progress,lv-1));return (Math.abs(r-Math.round(r))<1e-6?Math.round(r):r.toFixed(r*4%2?2:1).replace(/0$/,''))+'판'}
 function rescueLeft(){const lv=level||1;return Math.max(0,Math.ceil(CH_END[chOf(lv)]-Math.max(progress,lv-1)-1e-9))}
 function rescueLabel(){const c=chOf(level||1);return c<2?CH_NAME[c]+' 구출까지':'집까지'}let bonusPts=0;
 function saveGame(){try{localStorage.setItem('ba-save',JSON.stringify({level,score,inv,ammo,dropped,feverG,lines,bonusPts,progress}))}catch(e){}}
@@ -404,7 +407,7 @@ function stageClear(){progress=Math.max(progress,level-1)+1;const h=stackH(),n=l
  if(extra){const g2=giveRandom(extra);for(const k of ITEMS)got[k]+=g2[k]}
  const g=ITEMS.filter(k=>got[k]).map(k=>KOR[k]+' '+got[k]).join(' · ');
  const nt=(level+1)%3===0?'보스전':'보석 깨기';
- showOv(stype==='boss'?'보스 격파!':'스테이지 '+level+' 클리어!',`등급 ${grade}! 보너스 +${bp} (모은 보너스 ${bonusPts}/${BONUS_STEP})${extra?' → 보너스 아이템 '+extra+'개!':''} ${left?'블록 '+left+'개 남김. ':''}가방에 넣은 아이템: ${g}. ${rescueLeft()<=0?(chOf(level)<2?CH_NAME[chOf(level)]+' 구출 직전! 마지막 보너스 게임을 하고 구하러 가요.':'집이 코앞이에요! 마지막 보너스 게임!'):rescueLabel()+' '+rescueLeft()+'판! 이제 보너스 게임! 잘할수록 구출이 더 빨라져요.'}`,'보너스 게임')}
+ showOv(stype==='boss'?'보스 격파!':'스테이지 '+level+' 클리어!',`등급 ${grade}! 보너스 +${bp} (모은 보너스 ${bonusPts}/${BONUS_STEP})${extra?' → 보너스 아이템 '+extra+'개!':''} ${left?'블록 '+left+'개 남김. ':''}가방에 넣은 아이템: ${g}. ${rescueLeft()<=0?(chOf(level)<2?CH_NAME[chOf(level)]+' 구출 직전! 마지막 보너스 게임을 하고 구하러 가요.':'집이 코앞이에요! 마지막 보너스 게임!'):rescueLabel()+' '+rescueLeftTxt()+'! 이제 보너스 게임! 잘할수록 구출이 더 빨라져요.'}`,'보너스 게임')}
 function nextStage(pen){level=Math.min(FINAL,Math.floor(progress+1e-9)+1);setupStage();if(pen)addJunk(1,true);if(level<=EASY){autoLeft+=3;since=2}saveGame();makeTarget();hold=null;canHold=true;gT=0;acc=0;$('ov').hidden=true;state='play';
  const nw=NEWS[level];floats.push({text:'스테이지 '+level+'!',x:W/2,y:H/2-20,t:-300});if(nw)floats.push({text:nw.length>14?nw.slice(0,14)+'…':nw,x:W/2,y:H/2+52,t:-600});floats.push({text:stype==='boss'?'보스 등장! 바닥이 올라와요':'블록 '+stageLimit+'개 안에 보석!',x:W/2,y:H/2+16,t:-300});
  if(pendingArch){pendingArch=false;enterArch();return}
@@ -424,14 +427,13 @@ function shot(res){const a=arch;a.res.push(res);a.left--;let msg,c='#ffd54a';
  if(res==='crit'){const cn=level<=EASY?3:2,g2=giveRandom(cn);for(const k of ITEMS)a.got[k]+=g2[k];score+=600*level;msg='치명타! 아이템 '+cn+'개';c='#ff5a36';snd.chime();if(!calm)shake=8}
  else if(res==='hit'){const hn=level<=EASY?2:1,g2=giveRandom(hn);for(const k of ITEMS)a.got[k]+=g2[k];score+=150*level;msg='명중! 아이템 '+hn+'개';snd.thud()}
  else{msg='빗나감';c='#f6e3bf';snd.thud()}
- if(res==='crit')progress+=CRIT_STEP;else if(res==='hit')progress+=HIT_STEP;
  if(a.boss&&res!=='miss'){const d=res==='crit'?5:2;damageBoss(d);msg+=' · 보스 -'+d}
  a.txt.push({text:msg,c,t:0});
  setTimeout(()=>{if(state!=='arch')return;if(a.left>0){a.ready=true;a.wind=rollWind(a.str)}else endArch()},700)}
 function endArch(){const a=arch,miss=a.res.every(r=>r==='miss');a.penalty=miss&&level>EASY;state='archEnd';
- const crit=a.res.filter(r=>r==='crit').length,hit=a.res.filter(r=>r==='hit').length;
+ const crit=a.res.filter(r=>r==='crit').length,hit=a.res.filter(r=>r==='hit').length,adv=bonusAdvance(Math.min(1,(hit+crit*1.5)/3));
  const got=ITEMS.filter(k=>a.got[k]).map(k=>KOR[k]+' '+a.got[k]).join(' · ');
- showOv(miss?'아쉽다!':crit?'치명타 '+crit+'번!':'보너스 끝',`명중 ${hit} · 치명타 ${crit}. `+(got?'가방에 넣었어요: '+got+'.':'얻은 아이템이 없어요.')+(a.penalty?' 모두 빗나가서 다음 판에 쓰레기 줄 1줄이 올라와요.':'')+` ${rescueLabel()} ${rescueLeft()}판 남았어요.`,rescueLeft()<=0?(chOf(level)<2?CH_NAME[chOf(level)]+' 구하러!':'집으로!'):'다음 판으로')}
+ showOv(miss?'아쉽다!':crit?'치명타 '+crit+'번!':'보너스 끝',`명중 ${hit} · 치명타 ${crit}. `+(got?'가방에 넣었어요: '+got+'.':'얻은 아이템이 없어요.')+(a.penalty?' 모두 빗나가서 다음 판에 쓰레기 줄 1줄이 올라와요.':'')+` ${advTxt(adv)} ${rescueLabel()} ${rescueLeftTxt()} 남았어요.`,rescueLeft()<=0?(chOf(level)<2?CH_NAME[chOf(level)]+' 구하러!':'집으로!'):'다음 판으로')}
 function backToTetris(){ar.hidden=true;$('ov').hidden=true;const pen=arch&&arch.penalty;arch=null;mg=null;
  const ch=chOf(level),ce=CH_END[ch];
  if(progress>=ce-1e-9){progress=ce;if(ce>=FINAL){finale();return}
@@ -682,11 +684,11 @@ function stepMini(dt){const m=mg;m.t+=dt;for(const x of m.txt)x.t+=dt;m.txt=m.tx
   else if(m.phase==='reveal'&&m.t>1400){m.phase='done';endMini()}}
  else if(m.type==='memory'&&m.phase==='play'&&m.t>=m.dur){m.phase='done';endMini()}}
 function endMini(){const m=mg;if(!m||state!=='arch')return;state='archEnd';
- const f=m.type==='chest'?(m.win?1:.2):Math.min(1,m.score/m.target);progress+=.5*f;
+ const f=m.type==='chest'?(m.win?1:.2):Math.min(1,m.score/m.target),adv=bonusAdvance(f);
  const easy=level<=EASY;let n=m.type==='chest'?(m.win?(easy?4:3):1):Math.round(f*(easy?4:3));if(easy&&n<1)n=1;const got=giveRandom(n);
  const gs=ITEMS.filter(k=>got[k]).map(k=>KOR[k]+' '+got[k]).join(' · ');
  const res=m.type==='chest'?(m.win?'별 상자를 찾았어요!':'꽝! 그래도 위로 선물을 줘요.'):m.type==='memory'?`짝 ${m.score}/6개를 찾았어요.`:m.type==='whack'?`괴물 ${m.score}마리를 잡았어요.`:`하트 ${m.score}개를 받았어요.`;
- showOv(f>=.8?'대성공!':f>=.4?'잘했어요!':'아쉽다!',`${res} `+(gs?'가방에 넣었어요: '+gs+'.':'')+` ${rescueLabel()} ${rescueLeft()}판 남았어요.`,rescueLeft()<=0?(chOf(level)<2?CH_NAME[chOf(level)]+' 구하러!':'집으로!'):'다음 판으로')}
+ showOv(f>=.8?'대성공!':f>=.4?'잘했어요!':'아쉽다!',`${res} `+(gs?'가방에 넣었어요: '+gs+'.':'')+` ${advTxt(adv)} ${rescueLabel()} ${rescueLeftTxt()} 남았어요.`,rescueLeft()<=0?(chOf(level)<2?CH_NAME[chOf(level)]+' 구하러!':'집으로!'):'다음 판으로')}
 function chestArt(g,x,y,open,star,t){g.fillStyle='#7a4a22';rr(g,x-34,y-22,68,46,6);g.fill();g.fillStyle='#ffd54a';g.fillRect(x-34,y-6,68,6);g.fillRect(x-5,y-10,10,14);
  g.save();g.translate(x-34,y-22);g.rotate(open?-.9:0);g.fillStyle='#9a5d2b';rr(g,0,-16,68,18,6);g.fill();g.fillStyle='#ffd54a';g.fillRect(0,-4,68,4);g.restore();
  if(open&&star){g.fillStyle='#ffe066';g.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr0=i%2?8:18;g.lineTo(x+Math.cos(a)*rr0,y-30+Math.sin(a)*rr0+Math.sin(t/150)*3)}g.closePath();g.fill()}}
@@ -755,7 +757,7 @@ function draw(t){const g=cx;g.save();g.fillStyle='#120e0a';g.fillRect(0,0,W,H);
   g.restore()}
  hx.clearRect(0,0,120,70);if(hold){hx.globalAlpha=canHold?1:.4;mini(hx,hold,0,0,120,70,20);hx.globalAlpha=1}
  nx.clearRect(0,0,120,230);if(queue)queue.slice(0,5).forEach((p,i)=>mini(nx,p,0,i?52+(i-1)*44:0,120,i?44:52,i?12:18));
- $('score').textContent=(score||0).toLocaleString();$('mstat').textContent=(level||1)+'/'+FINAL+' · '+(score||0).toLocaleString()+'점';$('level').textContent=(level||1)+'/'+FINAL;$('lines').textContent=board?(stype==='gem'?'◆'+gemsLeft():'보스 '+bossHP):'-';$('toArch').textContent=rescueLeft()+'판';$('rescLab').textContent=rescueLabel();$('ammo').textContent=ammo+' / '+AMMO_MAX;
+ $('score').textContent=(score||0).toLocaleString();$('mstat').textContent=(level||1)+'/'+FINAL+' · '+(score||0).toLocaleString()+'점';$('level').textContent=(level||1)+'/'+FINAL;$('lines').textContent=board?(stype==='gem'?'◆'+gemsLeft():'보스 '+bossHP):'-';$('toArch').textContent=rescueLeftTxt();$('rescLab').textContent=rescueLabel();$('ammo').textContent=ammo+' / '+AMMO_MAX;
  for(const k of ITEMS){const el=$('n-'+k);el.textContent=inv[k];el.parentElement.classList.toggle('empty',!inv[k])}}
 
 function arrowAt(g,x,y,ang,len=30){g.save();g.translate(x,y);g.rotate(ang);g.strokeStyle='#5a3d22';g.lineWidth=2.5;g.beginPath();g.moveTo(-len,0);g.lineTo(0,0);g.stroke();
