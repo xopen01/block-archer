@@ -557,8 +557,10 @@ function drawSplashArt(){const c=$('splashArt');fit(c,300,170);const g=c.getCont
  g.beginPath();g.ellipse(mx,my+r*.55,r*.3,r*.12,0,0,7);g.fill()}
 /* 이야기 장면 */
 function heart(g,x,y,s,c){g.fillStyle=c||'#ff5a8a';g.beginPath();g.moveTo(x,y+s*.35);g.bezierCurveTo(x-s*.9,y-s*.3,x-s*.35,y-s*.95,x,y-s*.4);g.bezierCurveTo(x+s*.35,y-s*.95,x+s*.9,y-s*.3,x,y+s*.35);g.fill()}
-function bubble(g,x,y,txt,tail){g.font='900 15px "Noto Sans KR",sans-serif';const w=g.measureText(txt).width+18,h=28;g.fillStyle='#fff';rr(g,x-w/2,y-h/2,w,h,12);g.fill();
- g.beginPath();g.moveTo(x+(tail||0)-6,y+h/2-1);g.lineTo(x+(tail||0)+6,y+h/2-1);g.lineTo(x+(tail||0)*1.6,y+h/2+10);g.closePath();g.fill();g.fillStyle='#2b2118';g.textAlign='center';g.fillText(txt,x,y+5)}
+function bubble(g,x,y,txt,tail){g.font='900 15px "Noto Sans KR",sans-serif';const ls=String(txt).split('\n'),lh=20,w=Math.max(...ls.map(l=>g.measureText(l).width))+20,h=ls.length*lh+10;
+ x=Math.max(w/2+4,Math.min(316-w/2,x));g.fillStyle='#fff';rr(g,x-w/2,y-h/2,w,h,12);g.fill();
+ g.beginPath();g.moveTo(x+(tail||0)-6,y+h/2-1);g.lineTo(x+(tail||0)+6,y+h/2-1);g.lineTo(x+(tail||0)*1.6,y+h/2+10);g.closePath();g.fill();g.fillStyle='#2b2118';g.textAlign='center';
+ ls.forEach((l,i)=>g.fillText(l,x,y-h/2+5+lh*(i+.75)))}
 function girl(g,x,y,k,mood,sc){sc=sc||1;g.save();g.translate(x,y);g.scale(sc,sc);const yep=k==='yep',dress=yep?'#a98bff':'#ff8fb1',hair=yep?'#5a3420':'#2b1a12',skin='#ffe0c7';
  if(yep){g.fillStyle=hair;rr(g,-21,-84,42,56,18);g.fill()}
  g.fillStyle=dress;g.beginPath();g.moveTo(-9,-44);g.lineTo(9,-44);g.lineTo(23,-8);g.lineTo(-23,-8);g.closePath();g.fill();
@@ -624,7 +626,7 @@ function drawScene(t){if(!scn)return;const c=$('sceneCv'),g=c.getContext('2d'),s
   for(let i=0;i<5;i++){g.fillStyle=i%2?'#ff5a8a':'#ff8fb1';g.beginPath();g.arc(167+Math.cos(i*1.26)*6,125+Math.sin(i*1.26)*6,4.5,0,7);g.fill()}g.fillStyle='#ffd54a';g.beginPath();g.arc(167,125,3.5,0,7);g.fill();
   mom(g,235,208,'shy','sleep');for(let i=0;i<4;i++)heart(g,60+i*28,70-((t/20+i*30)%50),10,'#ff5a8a');bubble(g,110,40,sl.say,-10);break;
  case'reject':sky(g,'#ffe3c2','#fff1d6');mon(g,95,155,38,mc,'sad',false,t);g.strokeStyle='#2b2118';g.lineWidth=3;heart(g,95,92,18,'#ff5a8a');g.beginPath();g.moveTo(95,80);g.lineTo(90,92);g.lineTo(99,97);g.lineTo(94,106);g.stroke();
-  mom(g,235,208,'angry','cry');bubble(g,230,52,sl.say,-8);break;
+  mom(g,235,208,'angry','cry');bubble(g,222,58,sl.say,10);break;
  case'kidnap':sky(g,'#3a2350','#8a4a6a');castle(g,232,206,70,70,'#1d1324');g.fillStyle='rgba(255,255,255,.7)';for(let i=0;i<12;i++){g.fillRect((i*53)%320,(i*37)%120,2,2)}
   {const x=125+Math.sin(t/500)*10,y=92+b;girl(g,x-8,y+120,'yep','scared',.9);mon(g,x,y,34,mc,'angry',true,t);baby(g,x+46,y+34,.9,'cry');bubble(g,x+40,y-46,'성굴아!',-14)}break;
  case'archer':sky(g,'#7fb6e6','#ffe1a8');castle(g,200,206,100,80,'#4a3a2b');girl(g,228,140,'yep','scared',.45);baby(g,272,128,.55,'cry');archerFig(g,80,208,1.1);
@@ -639,7 +641,7 @@ function drawScene(t){if(!scn)return;const c=$('sceneCv'),g=c.getContext('2d'),s
  }}
 const SCENES={
  intro1:[{ch:'1장 · 예쁜순이 구출 작전',draw:'court',say:'예쁜순이, 결혼해 줘!',text:'어느 날, 외눈박이 괴물이 꽃을 들고 예쁜순이를 찾아왔어요. 예쁜순이 품에는 갓난아기 성굴이가 새근새근 자고 있었지요.'},
-  {ch:'1장 · 예쁜순이 구출 작전',draw:'reject',say:'싫어! 저리 가!',text:'예쁜순이는 단칼에 거절했어요. 괴물의 마음이 와장창 깨졌고, 놀란 성굴이가 으앙 울음을 터뜨렸어요.'},
+  {ch:'1장 · 예쁜순이 구출 작전',draw:'reject',say:'싫어! 난 벌써 결혼했어.\n남편이랑 귀여운 아들\n성굴이도 있다고!',text:'"싫어! 난 벌써 결혼해서 남편과 귀여운 아들 성굴이도 있어!" 예쁜순이가 단칼에 거절하자 괴물의 마음이 와장창 깨졌어요.'},
   {ch:'1장 · 예쁜순이 구출 작전',draw:'kidnap',text:'화가 난 괴물은 예쁜순이와 아기 성굴이를 한꺼번에 낚아채 마왕성으로 데려가 버렸어요!'},
   {ch:'1장 · 예쁜순이 구출 작전',draw:'archer',text:'궁수님, 블록 성벽을 부수고 먼저 예쁜순이를 구해 주세요! 30판 안에 구할 수 있고, 보너스 게임을 잘하면 더 빨라요.',btn:'구하러 가자!'}],
  rescue1:[{ch:'1장 완료',draw:'rescued1',text:'예쁜순이를 구했어요! "고마워요, 나의 궁수님 ♥ 그런데 우리 성굴이가 아직 탑에 갇혀 있어요!"',btn:'다음 이야기'}],
