@@ -158,7 +158,8 @@ function make(t){const m=SH[t].map(r=>r.slice());let item=null;since++;
 function nextPiece(){while(queue.length<6){if(!bag.length)bag=newBag();queue.push(make(bag.pop()))}return queue.shift()}
 function hits(m,x,y){for(let r=0;r<m.length;r++)for(let c=0;c<m[r].length;c++){if(!m[r][c])continue;const X=x+c,Y=y+r;if(X<0||X>=COLS||Y>=ROWS)return true;if(Y>=0&&board[Y][X])return true}return false}
 function rot(m,d){const n=m.length,o=m.map(r=>r.slice());for(let r=0;r<n;r++)for(let c=0;c<n;c++)o[r][c]=d>0?m[n-1-c][r]:m[c][n-1-r];return o}
-function spawn(p){p.x=(COLS-p.m[0].length)>>1;p.y=-p.m.findIndex(r=>r.some(Boolean));cur=p;lockT=0;lockN=0;acc=0;if(hits(p.m,p.x,p.y))over()}
+let spawnSeq=0,keySeq={};
+function spawn(p){spawnSeq++;p.x=(COLS-p.m[0].length)>>1;p.y=-p.m.findIndex(r=>r.some(Boolean));cur=p;lockT=0;lockN=0;acc=0;if(hits(p.m,p.x,p.y))over()}
 function grounded(){return cur&&hits(cur.m,cur.x,cur.y+1)}
 function touchLock(){if(grounded()&&lockN<15){lockT=0;lockN++}}
 function move(dx,dy){if(!cur||hits(cur.m,cur.x+dx,cur.y+dy))return false;cur.x+=dx;cur.y+=dy;if(dx){touchLock();snd.move()}return true}
@@ -377,10 +378,12 @@ addEventListener('keydown',e=>{if(e.key==='p'||e.key==='P'||e.key==='Escape'){pa
  if(e.key==='Enter'&&state!=='play'&&state!=='arch'){$('go').click();return}
  if(e.key==='a'||e.key==='A'){if(!e.repeat&&cur){const cs=cells(cur.m).map(([y,x])=>x);fireArrow(cur.x+Math.round((Math.min(...cs)+Math.max(...cs))/2))}return}
  if(USE[e.key]){if(!e.repeat)useInv(USE[e.key]);return}
- const a=KEY[e.key];if(!a)return;e.preventDefault();if(e.repeat&&(a==='rot'||a==='ccw'||a==='flip'||a==='drop'||a==='hold'))return;act(a)});
+ const a=KEY[e.key];if(!a)return;e.preventDefault();if(e.repeat&&(a==='rot'||a==='ccw'||a==='flip'||a==='drop'||a==='hold'))return;
+ if(!e.repeat)keySeq[e.key]=spawnSeq;else if(keySeq[e.key]!==spawnSeq)return;act(a)});
+addEventListener('keyup',e=>{delete keySeq[e.key]});
 for(const b of document.querySelectorAll('.pad button')){let t1,t2;const a=b.dataset.act,stop=()=>{clearTimeout(t1);clearInterval(t2)};
  b.addEventListener('pointerdown',e=>{e.preventDefault();audio();if(state!=='play'){if(a==='drop'&&state!=='arch')$('go').click();return}act(a);
-  if(a==='left'||a==='right'||a==='down')t1=setTimeout(()=>{t2=setInterval(()=>act(a),60)},170)});
+  const seq=spawnSeq;if(a==='left'||a==='right'||a==='down')t1=setTimeout(()=>{if(seq!==spawnSeq)return;t2=setInterval(()=>{if(seq!==spawnSeq){stop();return}act(a)},60)},170)});
  for(const ev of['pointerup','pointerleave','pointercancel'])b.addEventListener(ev,stop)}
 
 /* 그리기 */
