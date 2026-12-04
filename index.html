@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
-<title>블록궁수</title>
+<title>귀엽순이 예쁜순이</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="theme-color" content="#2b2118">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="귀엽순이 예쁜순이">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;700;900&display=swap">
@@ -48,7 +49,7 @@ h1{font:400 clamp(32px,6vw,46px)/1.05 "Black Han Sans",sans-serif;margin:0}
 .splash{position:fixed;inset:0;z-index:60;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;align-items:center;overflow:auto;padding:24px 20px calc(18px + env(safe-area-inset-bottom))}
 .splash[hidden]{display:none}
 .splash-in{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;width:100%}
-.logo{font:400 clamp(60px,18vw,96px)/1 "Black Han Sans",sans-serif;margin:0;letter-spacing:.02em}
+.logo{font:400 clamp(50px,15vw,84px)/1.05 "Black Han Sans",sans-serif;margin:0;letter-spacing:.02em}
 .tag{margin:0;font-weight:900;font-size:16px;opacity:.75}
 #splashArt{width:min(300px,78vw);height:auto}
 .menu{display:grid;gap:12px;width:min(280px,80vw)}
@@ -106,7 +107,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <section class="splash" id="splash">
  <div class="splash-in">
   <p class="tag">블록 퍼즐 × 활쏘기</p>
-  <h1 class="logo">블록궁수</h1>
+  <h1 class="logo">귀엽순이<br>예쁜순이</h1>
   <canvas id="splashArt" aria-hidden="true"></canvas>
   <div class="menu">
    <button class="btn big" id="sStart" type="button">새로 시작</button>
@@ -115,7 +116,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
   </div>
   <p class="best" id="sBest"></p>
  </div>
- <footer class="love">귀엽순이 예쁜순이 <span>♥</span></footer>
+ <footer class="love">사랑을 담아 <span>♥</span></footer>
 </section>
 <section class="splash help" id="help" hidden>
  <div class="help-in">
@@ -133,7 +134,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
    <tr><td>판 톡</td><td>그 칸 맨 위 블록을 화살로 깨기 (줄을 지우면 화살 충전)</td></tr>
   </table>
   <h3>아이템</h3>
-  <p>폭탄은 주변을 터뜨리고, 색깔은 닿은 블록과 같은 색을 모두 지우면서 그 아래 칸들을 바닥까지 뚫고, 비행기는 가로 두 줄을 날려요. 오른쪽 가방 버튼을 누르면 지금 떨어지는 블록이 그 아이템으로 바뀌어요.</p>
+  <p>폭탄은 주변을 터뜨리고, 색깔은 줄을 먼저 깬 다음 닿은 블록과 같은 색 블록을 모두 지우고, 비행기는 가로 두 줄을 날려요. 오른쪽 가방 버튼을 누르면 지금 떨어지는 블록이 그 아이템으로 바뀌어요.</p>
   <h3>보너스 활쏘기</h3>
   <p>블록 20개마다 열려요. 화면 아무 데나 꾹 눌러 아래로 당겼다 놓으면 위로 쏴요. 솟구치는 괴물 몸통을 맞히면 아이템 1개, 눈을 맞히면 치명타로 2개!</p>
   <h3>보스전</h3>
@@ -147,7 +148,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 </section>
 <main class="wrap">
  <header class="top">
-  <div><h1>블록궁수</h1><p class="sub">시제품 5 · 블록 퍼즐 × 활쏘기</p></div>
+  <div><h1>귀엽순이 예쁜순이</h1><p class="sub">블록 퍼즐 × 활쏘기</p></div>
   <span id="mstat"></span>
   <button class="mute" id="mute" type="button">소리 켜짐</button>
  </header>
@@ -167,7 +168,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
    <canvas id="board"></canvas>
    <canvas id="arc" hidden></canvas>
    <div class="ov" id="ov" hidden>
-    <h2 id="ovT">블록궁수</h2>
+    <h2 id="ovT">귀엽순이 예쁜순이</h2>
     <p id="ovP">정해진 블록 수 안에 줄을 채워 보석을 다 깨세요. 판을 톡 치면 그 칸 맨 위 블록을 화살로 깨요.</p>
     <button class="btn" id="go" type="button">시작</button>
     <button class="btn alt" id="cont" type="button" hidden>이어하기</button>
@@ -250,13 +251,19 @@ function useInv(type){if(state!=='play'||busy||!cur||inv[type]<=0)return;inv[typ
  if(!cur.item){const cs=cells(cur.m);const[y,x]=cs[cs.length-1];cur.m[y][x]=2}
  cur.item=type;snd.pick();floats.push({text:KOR[type]+' 꺼냄!',x:(cur.x+1)*S,y:Math.max(2,cur.y+1)*S,t:0})}
 
-async function lock(){busy=true;const p=cur;cur=null;const own=[];let ic=null,top=false;
- p.m.forEach((r,y)=>r.forEach((v,x)=>{if(!v)return;const Y=p.y+y,X=p.x+x;if(Y<0){top=true;return}board[Y][X]={c:p.color,pid:++pidSeq};own.push([Y,X]);if(v===2)ic=[Y,X]}));
+async function lock(){busy=true;const p=cur;cur=null;const own=[];let ic=null,top=false;const ppid=++pidSeq;
+ p.m.forEach((r,y)=>r.forEach((v,x)=>{if(!v)return;const Y=p.y+y,X=p.x+x;if(Y<0){top=true;return}board[Y][X]={c:p.color,pid:ppid};own.push([Y,X]);if(v===2){ic=[Y,X];board[Y][X].item=p.item}}));
  if(top){over();return}
  snd.lock();stageUsed++;targetAge++;
  checkTarget();
- if(p.item&&ic)await useItem(p.item,ic,own);
- const cl=await resolve();
+ let cl=0;
+ if(p.item&&ic){let tgt=null;for(let y=ic[0]+1;y<ROWS&&!tgt;y++){const b=board[y][ic[1]];if(b&&b.pid!==ppid)tgt=b.gem?JUNK:b.c}
+  cl+=await clearLines();if(state!=='play'){busy=false;return}
+  let pos=null;for(let y=0;y<ROWS&&!pos;y++)for(let x=0;x<COLS;x++){const b=board[y][x];if(b&&b.item){pos=[y,x];delete b.item;break}}
+  if(!pos)pos=[Math.min(ROWS-1,ic[0]),ic[1]];
+  const own2=[];for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++){const b=board[y][x];if(b&&b.pid===ppid)own2.push([y,x])}
+  await useItem(p.item,pos,own2,tgt)}
+ cl+=await resolve();
  if(state!=='play'){busy=false;return}
  if(cl){combo++;if(combo>1){score+=50*combo*level;floats.push({text:combo+'콤보!',x:W/2,y:H/2+60,t:0});addFever(combo*4)}}else combo=0;
  dropped++;if(dropped%ARCH_EVERY===0)pendingArch=true;
@@ -271,15 +278,14 @@ function addJunk(n,quiet){for(let i=0;i<n;i++){if(board[0].some(Boolean)){over()
  if(cur&&hits(cur.m,cur.x,cur.y)){if(!hits(cur.m,cur.x,cur.y-n))cur.y-=n;else{over();return}}
  targetDirty=true;if(quiet){snd.thud();return}snd.junk();floats.push({text:'쓰레기 줄!',x:W/2,y:H-60,t:0})}
 
-async function useItem(type,[r,c],own){let kill=[],rows=[];
+async function useItem(type,[r,c],own,tgt){let kill=[],rows=[];
  floats.push({text:NAME[type],x:c*S+S/2,y:r*S,t:0});
  if(type==='bomb'){for(let y=r-2;y<=r+2;y++)for(let x=c-2;x<=c+2;x++)if(y>=0&&y<ROWS&&x>=0&&x<COLS&&(y-r)**2+(x-c)**2<=5&&board[y][x])kill.push([y,x]);if(!calm)shake=16;snd.boom()}
- else if(type==='rain'){const mine=new Set(own.map(([y,x])=>y*COLS+x));let target=null;
+ else if(type==='rain'){const mine=new Set(own.map(([y,x])=>y*COLS+x));let target=tgt||null;
   for(let y=r+1;y<ROWS&&!target;y++){const b=board[y][c];if(b&&!mine.has(y*COLS+c))target=b.gem?JUNK:b.c}
   if(!target){const cnt={};let mx=0;for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++){const b=board[y][x];if(b&&!b.gem&&!mine.has(y*COLS+x)){cnt[b.c]=(cnt[b.c]||0)+1;if(cnt[b.c]>mx){mx=cnt[b.c];target=b.c}}}}
   const seen=new Set();const add=(y,x)=>{const k=y*COLS+x;if(!seen.has(k)&&board[y][x]){seen.add(k);kill.push([y,x])}};
   for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++){const b=board[y][x];if(b&&((!b.gem&&b.c===target)||mine.has(y*COLS+x)))add(y,x)}
-  for(const[oy,ox]of own)for(let y=oy+1;y<ROWS;y++)add(y,ox);
   snd.chime()}
  else{rows=[r];if(r+1<ROWS)rows.push(r+1);planes.push({y:r,t:0});snd.whoosh();await sleep(360);
   for(const y of rows)for(let x=0;x<COLS;x++)if(board[y][x])kill.push([y,x])}
