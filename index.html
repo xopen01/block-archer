@@ -122,7 +122,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
  <div class="help-in">
   <h2>도움말</h2>
   <h3>목표</h3>
-  <p>정해진 블록 수 안에 줄을 꽉 채워 지우면서 바닥에 박힌 보석을 모두 깨면 스테이지 클리어예요. 3판마다 보스전이 있고, 100판을 깨면 완주!</p>
+  <p>정해진 블록 수 안에 줄을 꽉 채워 지우면서 바닥에 박힌 보석을 모두 깨면 스테이지 클리어예요. 3판마다 보스전이 있고, 100판을 깨면 완주! 30판까지는 쉽고 아이템도 넉넉해요. 31판부터 진짜 실력 싸움!</p>
   <h3>조작</h3>
   <table>
    <tr><td>◀ ▶</td><td>옆으로 이동 (꾹 누르면 계속)</td></tr>
@@ -136,11 +136,11 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
   <h3>아이템</h3>
   <p>폭탄은 주변을 터뜨리고, 색깔은 줄을 먼저 깬 다음 닿은 블록과 같은 색 블록을 모두 지우고, 비행기는 가로 두 줄을 날려요. 오른쪽 가방 버튼을 누르면 지금 떨어지는 블록이 그 아이템으로 바뀌어요.</p>
   <h3>보너스 활쏘기</h3>
-  <p>블록 20개마다 열려요. 화면 아무 데나 꾹 눌러 아래로 당겼다 놓으면 위로 쏴요. 솟구치는 괴물 몸통을 맞히면 아이템 1개, 눈을 맞히면 치명타로 2개!</p>
+  <p>블록 15개마다 열려요. 화면 아무 데나 꾹 눌러 아래로 당겼다 놓으면 위로 쏴요. 솟구치는 괴물 몸통을 맞히면 아이템 2개, 눈을 맞히면 치명타로 3개! (31판부터는 1개·2개)</p>
   <h3>보스전</h3>
   <p>바닥이 조금씩 밀려 올라와요. 줄을 지우거나 활쏘기로 맞히면 보스 체력이 깎여요.</p>
   <h3>보너스와 피버</h3>
-  <p>클리어할 때 S·A·B 등급에 따라 보너스 점수가 쌓이고, 800점마다 아이템 2개를 더 줘요. 줄을 지우면 차는 피버 게이지가 가득 차면 10초 동안 모든 블록이 아이템이 돼요.</p>
+  <p>클리어할 때 S·A·B 등급에 따라 보너스 점수가 쌓이고, 500점마다 아이템 2개를 더 줘요. 줄을 지우면 차는 피버 게이지가 가득 차면 10초 동안 모든 블록이 아이템이 돼요.</p>
   <h3>저장</h3>
   <p>판을 시작할 때마다 자동으로 저장돼요. 게임이 끝나도 그 판부터 이어서 할 수 있어요.</p>
   <button class="btn big" id="hBack" type="button">돌아가기</button>
@@ -205,16 +205,16 @@ function fit(c,w,h){const d=Math.min(window.devicePixelRatio||1,2);c.width=w*d;c
 fit(cv,W,H);fit(ar,W,H);fit(hc,120,70);fit(nc,120,230);
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const SH={I3:[[0,0,0],[1,1,1],[0,0,0]],V3:[[1,0],[1,1]],T4:[[0,1,0],[1,1,1],[0,0,0]],O4:[[1,1],[1,1]],L4:[[0,0,1],[1,1,1],[0,0,0]],U5:[[1,0,1],[1,1,1],[0,0,0]],P5:[[1,1,0],[1,1,0],[1,0,0]]};
-const GEM='#59e0ff',STONE='#8a8f96',BOSS_COL=['#7b4bd1','#4f7d66','#d1443a'],NEWS={3:'첫 보스 등장!',4:'돌 블록 등장! 줄로는 안 깨지고 폭탄·비행기·색깔로 깨요',5:'활쏘기 과녁이 움직여요',6:'돌 마왕: 블록을 돌로 굳혀요',7:'블록 수가 더 빠듯해져요',8:'공중에도 보석이 박혀 있어요',9:'성난 보스: 공격이 잦아요',10:'단단한 보석: 두 번 맞아야 깨져요',12:'괴물이 더 작아지고 빨라져요'},COL={I3:'#c9774a',V3:'#8fb35a',T4:'#d9a441',O4:'#5b8fb0',L4:'#b5655f',U5:'#4fa39a',P5:'#a8875a'},JUNK='#6d6257';
+const GEM='#59e0ff',STONE='#8a8f96',BOSS_COL=['#7b4bd1','#4f7d66','#d1443a'],NEWS={3:'첫 보스 등장!',6:'돌 마왕: 블록을 돌로 굳혀요',9:'성난 보스: 공격이 잦아요',10:'돌 블록 등장! 줄로는 안 깨지고 아이템으로 깨요',20:'공중에도 보석이 박혀 있어요',31:'여기부터 진짜 실력! 단단한 보석, 빠듯한 블록 수',40:'괴물이 더 작아지고 빨라져요'},COL={I3:'#c9774a',V3:'#8fb35a',T4:'#d9a441',O4:'#5b8fb0',L4:'#b5655f',U5:'#4fa39a',P5:'#a8875a'},JUNK='#6d6257';
 const ITEMS=['bomb','rain','plane'],NAME={bomb:'펑!',rain:'색깔 싹!',plane:'비행기 출동!'},KOR={bomb:'폭탄',rain:'색깔',plane:'비행기'};
 let board,cur,hold,canHold,queue,bag,score,lines,level,best=0,state='title',busy=false,acc=0,lockT=0,lockN=0,shake=0,since=0,muted=false;
 let parts=[],floats=[],planes=[],flash=[],inv={bomb:0,rain:0,plane:0},pendingArch=false,gT=0,arch=null,dropped=0,autoLeft=0,stageLines=0,pendingStage=false,stype='gem',bossKind=0,bossHP=0,bossMax=0,bossT=0,bossFx=0,combo=0,feverG=0,feverT=0,pidSeq=0,stageUsed=0,stageLimit=0,ammo=2,shots=[],target=null,targetDirty=true,targetAge=0,riseT=0,aimCol=-1,aimT=0;
-const AMMO_MAX=3,FINAL=100,BONUS_STEP=800;let bonusPts=0;
+const AMMO_MAX=3,FINAL=100,BONUS_STEP=500;const EASY=30;let bonusPts=0;
 function saveGame(){try{localStorage.setItem('ba-save',JSON.stringify({level,score,inv,ammo,dropped,feverG,lines,bonusPts}))}catch(e){}}
 function loadSave(){try{const v=JSON.parse(localStorage.getItem('ba-save')||'null');return v&&v.level>=1?v:null}catch(e){return null}}
 function clearSave(){try{localStorage.removeItem('ba-save')}catch(e){}}
 function showCont(){const sv=loadSave();const b=$('cont');if(sv){b.textContent='이어하기 · '+sv.level+'판';b.hidden=false}else b.hidden=true}
-const ARCH_EVERY=20;
+const ARCH_EVERY=15;
 try{best=+localStorage.getItem('itetris-best')||0}catch(e){}
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 
@@ -228,7 +228,7 @@ const snd={move:()=>tone(300,.03,'square',.02),rot:()=>tone(620,.04,'square',.02
  twang:()=>tone(220,.25,'triangle',.08,2.2),thud:()=>tone(120,.12,'square',.06,.6),junk:()=>tone(90,.3,'sawtooth',.07,.7),pick:()=>tone(880,.1,'triangle',.06,1.3)};
 
 /* 블록 */
-function newBag(){const k=Object.keys(SH);for(let i=k.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[k[i],k[j]]=[k[j],k[i]]}return k}
+function newBag(){const k=Object.keys(SH).filter(t=>t!=='U5'||Math.random()<.25);for(let i=k.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[k[i],k[j]]=[k[j],k[i]]}return k}
 function cells(m){const cs=[];m.forEach((r,y)=>r.forEach((v,x)=>v&&cs.push([y,x])));return cs}
 function make(t){const m=SH[t].map(r=>r.slice());let item=null;since++;
  const fev=feverT>0;if(fev||(autoLeft>0&&since>=4)){if(!fev)autoLeft--;item=ITEMS[Math.random()*3|0];since=0;const cs=cells(m);const[y,x]=cs[Math.random()*cs.length|0];m[y][x]=2}
@@ -365,21 +365,21 @@ function gemsLeft(){let n=0;for(const r of board)for(const b of r)if(b&&b.gem)n+
 function stageDone(){return stype==='gem'?gemsLeft()===0:bossHP<=0}
 function onGems(n){if(!n)return;addFever(n*12);score+=300*n*level;snd.chime();floats.push({text:'보석 '+n+'개 깨짐!',x:W/2,y:H/2-40,t:0})}
 function damageBoss(d){if(stype!=='boss'||bossHP<=0||!d)return;bossHP=Math.max(0,bossHP-d);bossFx=450;floats.push({text:'보스 -'+d,x:W/2,y:150,t:0})}
-function addFever(v){if(feverT>0||!v)return;feverG=Math.min(100,feverG+v*.8);if(feverG>=100){feverG=0;feverT=10000;snd.chime();floats.push({text:'피버 타임!',x:W/2,y:H/2,t:-300});
+function addFever(v){if(feverT>0||!v)return;feverG=Math.min(100,feverG+v*(level<=EASY?1.2:.8));if(feverG>=100){feverG=0;feverT=10000;snd.chime();floats.push({text:'피버 타임!',x:W/2,y:H/2,t:-300});
  for(const p of queue)if(!p.item){p.item=ITEMS[Math.random()*3|0];const cs=cells(p.m);const[y,x]=cs[Math.random()*cs.length|0];p.m[y][x]=2}}}
 function bossEvery(){const b=Math.max(9000,20000-level*700);return bossKind===2?b*.6:b}
 function petrify(n){const tops=[];for(let x=0;x<COLS;x++)for(let y=0;y<ROWS;y++){const b=board[y][x];if(b){if(!b.gem&&!b.stone)tops.push([y,x]);break}}
  for(let i=0;i<n&&tops.length;i++){const[y,x]=tops.splice(Math.random()*tops.length|0,1)[0];board[y][x]={c:STONE,stone:true};burst(x,y,STONE,6)}
  snd.junk();floats.push({text:'돌로 굳었다!',x:W/2,y:H-80,t:0})}
 function setupStage(){board=Array.from({length:ROWS},()=>Array(COLS).fill(null));stype=level%3===0?'boss':'gem';combo=0;stageUsed=0;stageLines=0;shots=[];riseT=0;target=null;targetDirty=true;
- const hard=level>=10?2:1;
- if(stype==='gem'){const n=Math.min(7,2+Math.ceil(level/2));stageLimit=Math.round(n*(level>=7?3.6:4.2))+8+(level>=8?4:0);let hole=Math.random()*COLS|0,stones=level>=4?Math.min(3,1+((level-4)/3|0)):0;
+ const hard=level>EASY?2:1;
+ if(stype==='gem'){const n=level<=EASY?Math.min(5,2+Math.ceil(level/5)):Math.min(7,4+Math.ceil((level-EASY)/6));stageLimit=level<=EASY?Math.round(n*5)+12:Math.round(n*3.6)+10;let hole=Math.random()*COLS|0,stones=level>=10?Math.min(3,1+((level-10)/8|0)):0;
   for(let i=0;i<n;i++){if(Math.random()<.45)hole=Math.random()*COLS|0;let gx;do gx=Math.random()*COLS|0;while(gx===hole);let sx=-1;
    if(stones>0&&i>0&&Math.random()<.6){do sx=Math.random()*COLS|0;while(sx===hole||sx===gx);stones--}
    board[ROWS-1-i]=Array.from({length:COLS},(_,x)=>x===hole?null:x===gx?{c:JUNK,gem:hard}:x===sx?{c:STONE,stone:true}:{c:JUNK})}
-  if(level>=8)for(let k=0;k<2;k++){const y=ROWS-1-n-3-(Math.random()*4|0),x=Math.random()*COLS|0;if(y>3)board[y][x]={c:JUNK,gem:hard}}}
- else{bossKind=((level/3|0)-1)%3;bossMax=bossHP=10+level*2;bossT=0;bossFx=0;for(let i=0;i<2;i++){const hole=Math.random()*COLS|0;board[ROWS-1-i]=Array.from({length:COLS},(_,x)=>x===hole?null:{c:JUNK})}}}
-function stageClear(){const h=stackH(),n=h<=5?3:2,got=giveRandom(n),left=stype==='gem'?Math.max(0,stageLimit-stageUsed):0;snd.chime();state='stageEnd';score+=1000*level+left*150*level;
+  if(level>=20)for(let k=0;k<2;k++){const y=ROWS-1-n-3-(Math.random()*4|0),x=Math.random()*COLS|0;if(y>3)board[y][x]={c:JUNK,gem:hard}}}
+ else{bossKind=((level/3|0)-1)%3;bossMax=bossHP=level<=EASY?8+level:10+level*2;bossT=0;bossFx=0;for(let i=0;i<2;i++){const hole=Math.random()*COLS|0;board[ROWS-1-i]=Array.from({length:COLS},(_,x)=>x===hole?null:{c:JUNK})}}}
+function stageClear(){const h=stackH(),n=level<=EASY?(h<=5?4:3):(h<=5?3:2),got=giveRandom(n),left=stype==='gem'?Math.max(0,stageLimit-stageUsed):0;snd.chime();state='stageEnd';score+=1000*level+left*150*level;
  let grade;if(stype==='gem'){const r=left/Math.max(1,stageLimit);grade=r>=.35?'S':r>=.15?'A':'B'}else grade=h<=5?'S':h<=9?'A':'B';
  const bp={S:500,A:300,B:100}[grade];bonusPts+=bp;score+=bp*level;let extra=0;while(bonusPts>=BONUS_STEP){bonusPts-=BONUS_STEP;extra+=2}
  if(extra){const g2=giveRandom(extra);for(const k of ITEMS)got[k]+=g2[k]}
@@ -388,7 +388,7 @@ function stageClear(){const h=stackH(),n=h<=5?3:2,got=giveRandom(n),left=stype==
  const g=ITEMS.filter(k=>got[k]).map(k=>KOR[k]+' '+got[k]).join(' · ');
  const nt=(level+1)%3===0?'보스전':'보석 깨기';
  showOv(stype==='boss'?'보스 격파!':'스테이지 '+level+' 클리어!',`등급 ${grade}! 보너스 +${bp} (모은 보너스 ${bonusPts}/${BONUS_STEP})${extra?' → 보너스 아이템 '+extra+'개!':''} ${left?'블록 '+left+'개 남김. ':''}가방에 넣은 아이템: ${g}. 다음은 ${nt}${NEWS[level+1]?' · '+NEWS[level+1]:''}.`,'스테이지 '+(level+1)+' 시작')}
-function nextStage(){level++;setupStage();saveGame();makeTarget();hold=null;canHold=true;gT=0;acc=0;$('ov').hidden=true;state='play';
+function nextStage(){level++;setupStage();if(level<=EASY){autoLeft+=3;since=2}saveGame();makeTarget();hold=null;canHold=true;gT=0;acc=0;$('ov').hidden=true;state='play';
  floats.push({text:'스테이지 '+level+'!',x:W/2,y:H/2-20,t:-300});floats.push({text:stype==='boss'?'보스 등장! 바닥이 올라와요':'블록 '+stageLimit+'개 안에 보석!',x:W/2,y:H/2+16,t:-300});
  if(pendingArch){pendingArch=false;enterArch();return}
  spawn(nextPiece());busy=false}
@@ -404,16 +404,16 @@ function enterArch(){state='archIntro';makeArch();ar.hidden=false;snd.chime();
  showOv('보너스 활쏘기!',`스테이지 ${level} · 화살 ${arch.total}발. 괴물이 땅에서 솟구쳐 올라와요. 궁수는 가운데에서 위로 쏴요. 화면 아무 데나 꾹 눌러 아래로 당겼다 놓으면 반대 방향으로 날아가요. 몸통을 맞히면 아이템 1개, 눈을 맞히면 치명타로 아이템 2개!`+(arch.boss?' 보스전이라 맞힐 때마다 보스 체력도 깎여요.':''),'활 들기')}
 function beginArch(){state='arch';$('ov').hidden=true;arch.ready=true}
 function shot(res){const a=arch;a.res.push(res);a.left--;let msg,c='#ffd54a';
- if(res==='crit'){const g2=giveRandom(2);for(const k of ITEMS)a.got[k]+=g2[k];score+=600*level;msg='치명타! 아이템 2개';c='#ff5a36';snd.chime();if(!calm)shake=8}
- else if(res==='hit'){const k=ITEMS[Math.random()*3|0];inv[k]=Math.min(20,inv[k]+1);a.got[k]++;score+=150*level;msg='명중! '+KOR[k];snd.thud()}
+ if(res==='crit'){const cn=level<=EASY?3:2,g2=giveRandom(cn);for(const k of ITEMS)a.got[k]+=g2[k];score+=600*level;msg='치명타! 아이템 '+cn+'개';c='#ff5a36';snd.chime();if(!calm)shake=8}
+ else if(res==='hit'){const hn=level<=EASY?2:1,g2=giveRandom(hn);for(const k of ITEMS)a.got[k]+=g2[k];score+=150*level;msg='명중! 아이템 '+hn+'개';snd.thud()}
  else{msg='빗나감';c='#f6e3bf';snd.thud()}
  if(a.boss&&res!=='miss'){const d=res==='crit'?5:2;damageBoss(d);msg+=' · 보스 -'+d}
  a.txt.push({text:msg,c,t:0});
  setTimeout(()=>{if(state!=='arch')return;if(a.left>0){a.ready=true;a.wind=rollWind(a.str)}else endArch()},700)}
-function endArch(){const a=arch,miss=a.res.every(r=>r==='miss');a.penalty=miss;state='archEnd';
+function endArch(){const a=arch,miss=a.res.every(r=>r==='miss');a.penalty=miss&&level>EASY;state='archEnd';
  const crit=a.res.filter(r=>r==='crit').length,hit=a.res.filter(r=>r==='hit').length;
  const got=ITEMS.filter(k=>a.got[k]).map(k=>KOR[k]+' '+a.got[k]).join(' · ');
- showOv(miss?'아쉽다!':crit?'치명타 '+crit+'번!':'보너스 끝',`명중 ${hit} · 치명타 ${crit}. `+(got?'가방에 넣었어요: '+got+'.':'얻은 아이템이 없어요.')+(miss?' 모두 빗나가서 쓰레기 줄 1줄이 올라와요.':''),'블록으로')}
+ showOv(miss?'아쉽다!':crit?'치명타 '+crit+'번!':'보너스 끝',`명중 ${hit} · 치명타 ${crit}. `+(got?'가방에 넣었어요: '+got+'.':'얻은 아이템이 없어요.')+(a.penalty?' 모두 빗나가서 쓰레기 줄 1줄이 올라와요.':''),'블록으로')}
 function backToTetris(){ar.hidden=true;$('ov').hidden=true;state='play';const pen=arch&&arch.penalty;arch=null;
  if(pen){addJunk(1);if(state!=='play'){busy=false;return}}if(stageDone()){stageClear();return}if(stype==='gem'&&stageUsed>=stageLimit){stageFail();return}canHold=true;refreshTarget();spawn(nextPiece());busy=false}
 function apos(e){const b=ar.getBoundingClientRect();return[(e.clientX-b.left)*W/b.width,(e.clientY-b.top)*H/b.height]}
@@ -429,7 +429,7 @@ function stepArch(dt){const a=arch;a.t+=dt;
  for(const m of a.mons){m.t+=dt;if(m.dead)m.dt+=dt}
  a.mons=a.mons.filter(m=>m.dead?m.dt<450:m.t<m.dur);
  a.spawnT-=dt;if(a.spawnT<=0&&a.mons.filter(m=>!m.dead).length<a.maxM&&(a.left>0||a.fly)){
-  const r=Math.max(15,26-level*.8);let mx=30+Math.random()*(W-60);if(Math.abs(mx-AX)<45)mx=mx<AX?AX-45-Math.random()*60:AX+45+Math.random()*60;a.mons.push({x:mx,r,h:140+Math.random()*230,dur:Math.max(450,(1900+Math.random()*800)/(1+(level-1)*.1)),t:0,dead:false,dt:0});a.spawnT=450+Math.random()*700}
+  const r=Math.max(15,level<=EASY?28-level*.2:22-(level-EASY)*.4);let mx=30+Math.random()*(W-60);if(Math.abs(mx-AX)<45)mx=mx<AX?AX-45-Math.random()*60:AX+45+Math.random()*60;a.mons.push({x:mx,r,h:140+Math.random()*230,dur:Math.max(450,(1900+Math.random()*800)/(1+(level<=EASY?(level-1)*.04:(EASY-1)*.04+(level-EASY)*.1))),t:0,dead:false,dt:0});a.spawnT=450+Math.random()*700}
  const f=a.fly;if(!f)return;
  for(let k=0;k<dt;k+=4){const h=Math.min(4,dt-k);f.x+=f.vx*h;f.y+=f.vy*h;f.vy+=G*h;f.vx+=a.wind*WA*h;
   for(const m of a.mons){if(m.dead)continue;const my=monY(m),er=m.r*.4,ey=my-m.r*.15;
@@ -441,7 +441,7 @@ function stepArch(dt){const a=arch;a.t+=dt;
 /* 진행 */
 let wantFull=false;
 function start(){audio();wantFull=true;queue=[];bag=[];autoLeft=5;hold=null;canHold=true;score=0;lines=0;stageLines=0;pendingStage=false;level=1;since=0;parts=[];floats=[];planes=[];flash=[];
- inv={bomb:1,rain:1,plane:1};pendingArch=false;gT=0;arch=null;dropped=0;combo=0;feverG=0;feverT=0;ammo=2;pidSeq=0;bonusPts=0;ar.hidden=true;setupStage();saveGame();$('cont').hidden=true;
+ inv={bomb:3,rain:3,plane:3};pendingArch=false;gT=0;arch=null;dropped=0;combo=0;feverG=0;feverT=0;ammo=2;pidSeq=0;bonusPts=0;ar.hidden=true;setupStage();saveGame();$('cont').hidden=true;
   busy=false;state='play';$('ov').hidden=true;spawn(nextPiece());makeTarget();snd.chime();
  floats.push({text:'아이템 블록 5개 출발!',x:W/2,y:H/2-20,t:-400});floats.push({text:'블록 '+stageLimit+'개 안에 보석!',x:W/2,y:H/2+16,t:-400})}
 function over(){state='over';cur=null;busy=false;arch=null;ar.hidden=true;snd.over();if(score>best){best=score;try{localStorage.setItem('itetris-best',best)}catch(e){}}
@@ -612,7 +612,7 @@ for(const c of document.querySelectorAll('canvas[data-icon]')){fit(c,30,30);icon
 
 let last=0;
 function loop(t){const dt=Math.min(50,t-last||16);last=t;
- if(state==='play'&&!busy&&cur){if(grounded()){lockT+=dt;if(lockT>650)lock()}else{acc+=dt;if(acc>=Math.max(150,950*.95**(level-1))){acc=0;cur.y++}}
+ if(state==='play'&&!busy&&cur){if(grounded()){lockT+=dt;if(lockT>650)lock()}else{acc+=dt;if(acc>=Math.max(150,level<=EASY?950*.98**(level-1):950*.98**(EASY-1)*.95**(level-EASY))){acc=0;cur.y++}}
   if(feverT>0)feverT=Math.max(0,feverT-dt);
   if(shots.length)stepShots(dt);
   if(stype==='boss'&&bossHP>0&&state==='play'&&!busy){riseT+=dt;if(riseT>riseEvery()){riseT=0;addJunk(1,true);if(state==='play')makeTarget()}}
