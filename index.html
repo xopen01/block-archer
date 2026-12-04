@@ -130,7 +130,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
  <div class="help-in">
   <h2>도움말</h2>
   <h3>목표</h3>
-  <p>괴물에게 납치된 예쁜순이(1~30판)와 갓난아기 아들 성굴이(31~60판)를 구하고, 100판까지 함께 집으로 돌아가는 이야기예요. 판마다 보석을 모두 깨면 클리어! 보너스 게임에서 80% 이상 해내면 구출이 1판, 절반 이상이면 반 판 앞당겨져요. 매번 잘하면 15판 만에도 구할 수 있어요!</p><p>정해진 블록 수 안에 줄을 꽉 채워 지우면서 바닥에 박힌 보석을 모두 깨면 스테이지 클리어예요. 3판마다 보스전이 있고, 100판을 깨면 완주! 30판까지는 쉽고 아이템도 넉넉해요. 31판부터 진짜 실력 싸움!</p>
+  <p>괴물에게 납치된 예쁜순이(1~30판)와 갓난아기 아들 성굴이(31~60판)를 구해서 함께 집으로 돌아가는 이야기예요. 60판을 깨면 완주! 판마다 보석을 모두 깨면 클리어! 보너스 게임에서 80% 이상 해내면 구출이 1판, 절반 이상이면 반 판 앞당겨져요. 매번 잘하면 15판 만에도 구할 수 있어요!</p><p>정해진 블록 수 안에 줄을 꽉 채워 지우면서 바닥에 박힌 보석을 모두 깨면 스테이지 클리어예요. 3판마다 보스전이 있고, 60판을 깨면 완주! 30판까지는 쉽고 아이템도 넉넉해요. 31판부터 진짜 실력 싸움!</p>
   <h3>조작</h3>
   <table>
    <tr><td>◀ ▶</td><td>옆으로 이동 (꾹 누르면 계속)</td></tr>
@@ -226,7 +226,7 @@ const GEM='#59e0ff',STONE='#8a8f96',BOSS_COL=['#7b4bd1','#4f7d66','#d1443a'],NEW
 const ITEMS=['bomb','rain','plane'],NAME={bomb:'펑!',rain:'색깔 싹!',plane:'비행기 출동!'},KOR={bomb:'폭탄',rain:'색깔',plane:'비행기'};
 let board,cur,hold,canHold,queue,bag,score,lines,level,best=0,state='title',busy=false,acc=0,lockT=0,lockN=0,shake=0,since=0,muted=false;
 let parts=[],floats=[],planes=[],flash=[],inv={bomb:0,rain:0,plane:0},pendingArch=false,gT=0,arch=null,dropped=0,autoLeft=0,stageLines=0,pendingStage=false,stype='gem',bossKind=0,bossHP=0,bossMax=0,bossT=0,bossFx=0,combo=0,feverG=0,feverT=0,pidSeq=0,stageUsed=0,stageLimit=0,ammo=2,shots=[],target=null,targetDirty=true,targetAge=0,riseT=0,aimCol=-1,aimT=0;
-const AMMO_MAX=3,FINAL=100,BONUS_STEP=500;const EASY=30;let progress=0;const CH_END=[30,60,100],CH_NAME=['예쁜순이','성굴이','집'],HIT_STEP=1/6,CRIT_STEP=1/4;function chOf(lv){return lv<=30?0:lv<=60?1:2}
+const AMMO_MAX=3,FINAL=60,BONUS_STEP=500;const EASY=30;let progress=0;const CH_END=[30,60],CH_NAME=['예쁜순이','성굴이'],HIT_STEP=1/6,CRIT_STEP=1/4;function chOf(lv){return lv<=30?0:1}
 function bonusAdvance(f){const adv=f>=.8?1:f>=.5?.5:f>=.25?.25:0;progress+=adv;return adv}
 function advTxt(a){return a>=1?'🎉 구출이 1판 앞당겨졌어요!':a>=.5?'구출이 반 판 앞당겨졌어요!':a>0?'구출이 조금 앞당겨졌어요.':''}
 function rescueLeftTxt(){const lv=level||1,r=Math.max(0,CH_END[chOf(lv)]-Math.max(progress,lv-1));return (Math.abs(r-Math.round(r))<1e-6?Math.round(r):r.toFixed(r*4%2?2:1).replace(/0$/,''))+'판'}
@@ -436,11 +436,11 @@ function endArch(){const a=arch,miss=a.res.every(r=>r==='miss');a.penalty=miss&&
  showOv(miss?'아쉽다!':crit?'치명타 '+crit+'번!':'보너스 끝',`명중 ${hit} · 치명타 ${crit}. `+(got?'가방에 넣었어요: '+got+'.':'얻은 아이템이 없어요.')+(a.penalty?' 모두 빗나가서 다음 판에 쓰레기 줄 1줄이 올라와요.':'')+` ${advTxt(adv)} ${rescueLabel()} ${rescueLeftTxt()} 남았어요.`,rescueLeft()<=0?(chOf(level)<2?CH_NAME[chOf(level)]+' 구하러!':'집으로!'):'다음 판으로')}
 function backToTetris(){ar.hidden=true;$('ov').hidden=true;const pen=arch&&arch.penalty;arch=null;mg=null;
  const ch=chOf(level),ce=CH_END[ch];
- if(progress>=ce-1e-9){progress=ce;if(ce>=FINAL){finale();return}
+ if(progress>=ce-1e-9){progress=ce;if(ce>=FINAL){state='scene';playScene('rescue2',()=>finale());return}
   state='scene';playScene(ch===0?'rescue1':'rescue2',()=>playScene(ch===0?'intro2':'intro3',()=>nextStage(false)));return}
  nextStage(pen)}
 function finale(){state='scene';cur=null;busy=false;clearSave();if(score>best){best=score;try{localStorage.setItem('itetris-best',best)}catch(e){}}
- playScene('finale',()=>{state='over';showOv('100판 완주!',`예쁜순이와 성굴이를 모두 구해서 집에 왔어요! 최종 점수 ${score.toLocaleString()}점 · 최고 ${best.toLocaleString()}점`,'처음부터 다시');$('home').hidden=false})}
+ playScene('finale',()=>{state='over';showOv('60판 완주!',`예쁜순이와 성굴이를 모두 구해서 집에 왔어요! 최종 점수 ${score.toLocaleString()}점 · 최고 ${best.toLocaleString()}점`,'처음부터 다시');$('home').hidden=false})}
 function apos(e){const b=ar.getBoundingClientRect();return[(e.clientX-b.left)*W/b.width,(e.clientY-b.top)*H/b.height]}
 ar.addEventListener('pointerdown',e=>{if(mg){if(state==='arch'){e.preventDefault();audio();const[x,y]=apos(e);miniTap(x,y);try{ar.setPointerCapture(e.pointerId)}catch(_){}}return}
  if(state!=='arch'||!arch||!arch.ready||arch.fly)return;e.preventDefault();audio();const[x,y]=apos(e);arch.pull={sx:x,sy:y,x,y};try{ar.setPointerCapture(e.pointerId)}catch(_){}});
@@ -644,8 +644,8 @@ const SCENES={
   {ch:'1장 · 예쁜순이 구출 작전',draw:'archer',text:'궁수님, 블록 성벽을 부수고 먼저 예쁜순이를 구해 주세요! 30판 안에 구할 수 있고, 보너스 게임을 잘하면 더 빨라요.',btn:'구하러 가자!'}],
  rescue1:[{ch:'1장 완료',draw:'rescued1',text:'예쁜순이를 구했어요! "고마워요, 나의 궁수님 ♥ 그런데 우리 성굴이가 아직 탑에 갇혀 있어요!"',btn:'다음 이야기'}],
  intro2:[{ch:'2장 · 아기 성굴이 구출 작전',draw:'babytower',mc:'#d1443a',text:'갓난아기 성굴이는 빨간 괴물이 지키는 높은 탑 꼭대기에서 엄마를 찾으며 울고 있어요. 60판까지 성굴이를 구해요!',btn:'성굴이 구하러!'}],
- rescue2:[{ch:'2장 완료',draw:'rescued2',mc:'#d1443a',text:'성굴이도 구했어요! 엄마 품에 다시 안긴 성굴이가 방긋 웃어요.',btn:'다음 이야기'}],
- intro3:[{ch:'3장 · 집으로',draw:'family',text:'이제 예쁜순이와 성굴이를 데리고 마왕성을 탈출해요. 100판까지 무사히 집으로!',btn:'출발!'}],
+ rescue2:[{ch:'2장 완료',draw:'rescued2',mc:'#d1443a',text:'성굴이도 구했어요! 엄마 품에 다시 안긴 성굴이가 방긋 웃어요.',btn:'다음 이야기'},{ch:'집으로',draw:'family',text:'이제 예쁜순이와 성굴이를 데리고 마왕성을 탈출해 집으로 가요!',btn:'집으로!'}],
+ intro3:[{ch:'3장 · 집으로',draw:'family',text:'이제 예쁜순이와 성굴이를 데리고 마왕성을 탈출해 집으로!',btn:'출발!'}],
  finale:[{ch:'마지막 이야기',draw:'finale',text:'드디어 집에 도착! 예쁜순이, 성굴이, 언제나 사랑해 ♥',btn:'끝'}]};
 let scn=null;
 function playScene(key,done){scn={list:SCENES[key],i:0,done};$('ov').hidden=true;$('scene').hidden=false;showSlide()}
