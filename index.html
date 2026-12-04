@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
-<title>귀엽순이 예쁜순이</title>
+<title>예쁜순이와 성굴이</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="theme-color" content="#2b2118">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="귀엽순이 예쁜순이">
+<meta name="apple-mobile-web-app-title" content="예쁜순이와 성굴이">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;700;900&display=swap">
@@ -115,7 +115,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <section class="splash" id="splash">
  <div class="splash-in">
   <p class="tag">블록 퍼즐 × 활쏘기</p>
-  <h1 class="logo">귀엽순이<br>예쁜순이</h1>
+  <h1 class="logo">예쁜순이와<br>성굴이</h1>
   <canvas id="splashArt" aria-hidden="true"></canvas>
   <div class="menu">
    <button class="btn big" id="sStart" type="button">새로 시작</button>
@@ -130,7 +130,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
  <div class="help-in">
   <h2>도움말</h2>
   <h3>목표</h3>
-  <p>괴물에게 납치된 귀엽순이(1~30판)와 예쁜순이(31~60판)를 구하고, 100판까지 함께 집으로 돌아가는 이야기예요. 판마다 보석을 모두 깨면 클리어! 보너스 게임에서 80% 이상 해내면 구출이 1판, 절반 이상이면 반 판 앞당겨져요. 매번 잘하면 15판 만에도 구할 수 있어요!</p><p>정해진 블록 수 안에 줄을 꽉 채워 지우면서 바닥에 박힌 보석을 모두 깨면 스테이지 클리어예요. 3판마다 보스전이 있고, 100판을 깨면 완주! 30판까지는 쉽고 아이템도 넉넉해요. 31판부터 진짜 실력 싸움!</p>
+  <p>괴물에게 납치된 예쁜순이(1~30판)와 갓난아기 아들 성굴이(31~60판)를 구하고, 100판까지 함께 집으로 돌아가는 이야기예요. 판마다 보석을 모두 깨면 클리어! 보너스 게임에서 80% 이상 해내면 구출이 1판, 절반 이상이면 반 판 앞당겨져요. 매번 잘하면 15판 만에도 구할 수 있어요!</p><p>정해진 블록 수 안에 줄을 꽉 채워 지우면서 바닥에 박힌 보석을 모두 깨면 스테이지 클리어예요. 3판마다 보스전이 있고, 100판을 깨면 완주! 30판까지는 쉽고 아이템도 넉넉해요. 31판부터 진짜 실력 싸움!</p>
   <h3>조작</h3>
   <table>
    <tr><td>◀ ▶</td><td>옆으로 이동 (꾹 누르면 계속)</td></tr>
@@ -165,7 +165,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 </section>
 <main class="wrap">
  <header class="top">
-  <div><h1>귀엽순이 예쁜순이</h1><p class="sub">블록 퍼즐 × 활쏘기</p></div>
+  <div><h1>예쁜순이와 성굴이</h1><p class="sub">블록 퍼즐 × 활쏘기</p></div>
   <span id="mstat"></span>
   <button class="mute" id="mute" type="button">소리 켜짐</button>
  </header>
@@ -177,7 +177,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     <div><span class="lab">스테이지</span><b id="level">1</b></div>
     <div class="opt"><span class="lab">목표</span><b id="lines">-</b></div>
     <div class="opt"><span class="lab">화살</span><b id="ammo">2</b></div>
-    <div class="resc"><span class="lab" id="rescLab">귀엽순이 구출까지</span><b id="toArch">30판</b></div>
+    <div class="resc"><span class="lab" id="rescLab">예쁜순이 구출까지</span><b id="toArch">30판</b></div>
    </div>
    <button class="mute2" id="mute2" type="button" aria-label="소리 켜고 끄기">🔊</button>
   </aside>
@@ -185,7 +185,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
    <canvas id="board"></canvas>
    <canvas id="arc" hidden></canvas>
    <div class="ov" id="ov" hidden>
-    <h2 id="ovT">귀엽순이 예쁜순이</h2>
+    <h2 id="ovT">예쁜순이와 성굴이</h2>
     <p id="ovP">정해진 블록 수 안에 줄을 채워 보석을 다 깨세요. 판을 톡 치면 그 칸 맨 위 블록을 화살로 깨요.</p>
     <button class="btn" id="go" type="button">시작</button>
     <button class="btn alt" id="cont" type="button" hidden>이어하기</button>
@@ -226,7 +226,7 @@ const GEM='#59e0ff',STONE='#8a8f96',BOSS_COL=['#7b4bd1','#4f7d66','#d1443a'],NEW
 const ITEMS=['bomb','rain','plane'],NAME={bomb:'펑!',rain:'색깔 싹!',plane:'비행기 출동!'},KOR={bomb:'폭탄',rain:'색깔',plane:'비행기'};
 let board,cur,hold,canHold,queue,bag,score,lines,level,best=0,state='title',busy=false,acc=0,lockT=0,lockN=0,shake=0,since=0,muted=false;
 let parts=[],floats=[],planes=[],flash=[],inv={bomb:0,rain:0,plane:0},pendingArch=false,gT=0,arch=null,dropped=0,autoLeft=0,stageLines=0,pendingStage=false,stype='gem',bossKind=0,bossHP=0,bossMax=0,bossT=0,bossFx=0,combo=0,feverG=0,feverT=0,pidSeq=0,stageUsed=0,stageLimit=0,ammo=2,shots=[],target=null,targetDirty=true,targetAge=0,riseT=0,aimCol=-1,aimT=0;
-const AMMO_MAX=3,FINAL=100,BONUS_STEP=500;const EASY=30;let progress=0;const CH_END=[30,60,100],CH_NAME=['귀엽순이','예쁜순이','집'],HIT_STEP=1/6,CRIT_STEP=1/4;function chOf(lv){return lv<=30?0:lv<=60?1:2}
+const AMMO_MAX=3,FINAL=100,BONUS_STEP=500;const EASY=30;let progress=0;const CH_END=[30,60,100],CH_NAME=['예쁜순이','성굴이','집'],HIT_STEP=1/6,CRIT_STEP=1/4;function chOf(lv){return lv<=30?0:lv<=60?1:2}
 function bonusAdvance(f){const adv=f>=.8?1:f>=.5?.5:f>=.25?.25:0;progress+=adv;return adv}
 function advTxt(a){return a>=1?'🎉 구출이 1판 앞당겨졌어요!':a>=.5?'구출이 반 판 앞당겨졌어요!':a>0?'구출이 조금 앞당겨졌어요.':''}
 function rescueLeftTxt(){const lv=level||1,r=Math.max(0,CH_END[chOf(lv)]-Math.max(progress,lv-1));return (Math.abs(r-Math.round(r))<1e-6?Math.round(r):r.toFixed(r*4%2?2:1).replace(/0$/,''))+'판'}
@@ -440,7 +440,7 @@ function backToTetris(){ar.hidden=true;$('ov').hidden=true;const pen=arch&&arch.
   state='scene';playScene(ch===0?'rescue1':'rescue2',()=>playScene(ch===0?'intro2':'intro3',()=>nextStage(false)));return}
  nextStage(pen)}
 function finale(){state='scene';cur=null;busy=false;clearSave();if(score>best){best=score;try{localStorage.setItem('itetris-best',best)}catch(e){}}
- playScene('finale',()=>{state='over';showOv('100판 완주!',`귀엽순이와 예쁜순이를 모두 구해서 집에 왔어요! 최종 점수 ${score.toLocaleString()}점 · 최고 ${best.toLocaleString()}점`,'처음부터 다시');$('home').hidden=false})}
+ playScene('finale',()=>{state='over';showOv('100판 완주!',`예쁜순이와 성굴이를 모두 구해서 집에 왔어요! 최종 점수 ${score.toLocaleString()}점 · 최고 ${best.toLocaleString()}점`,'처음부터 다시');$('home').hidden=false})}
 function apos(e){const b=ar.getBoundingClientRect();return[(e.clientX-b.left)*W/b.width,(e.clientY-b.top)*H/b.height]}
 ar.addEventListener('pointerdown',e=>{if(mg){if(state==='arch'){e.preventDefault();audio();const[x,y]=apos(e);miniTap(x,y);try{ar.setPointerCapture(e.pointerId)}catch(_){}}return}
  if(state!=='arch'||!arch||!arch.ready||arch.fly)return;e.preventDefault();audio();const[x,y]=apos(e);arch.pull={sx:x,sy:y,x,y};try{ar.setPointerCapture(e.pointerId)}catch(_){}});
@@ -605,35 +605,48 @@ function archerFig(g,x,y,sc,happy){g.save();g.translate(x,y);g.scale(sc||1,sc||1
 function castle(g,x,y,w,h,col){g.fillStyle=col;g.fillRect(x,y-h,w,h);for(let i=0;i<5;i++)g.fillRect(x+i*w/4-4,y-h-10,9,10);g.fillRect(x+w*.35,y-h-40,w*.3,40);for(let i=0;i<3;i++)g.fillRect(x+w*.35+i*w*.12,y-h-50,w*.06,10);
  g.fillStyle='rgba(255,213,74,.85)';g.fillRect(x+w*.45,y-h-30,w*.1,12)}
 function sky(g,a,b){const gr=g.createLinearGradient(0,0,0,240);gr.addColorStop(0,a);gr.addColorStop(1,b);g.fillStyle=gr;g.fillRect(0,0,320,240);g.fillStyle='#6b8f3a';g.fillRect(0,206,320,34);g.fillStyle='#55752c';g.fillRect(0,206,320,4)}
-function drawScene(t){if(!scn)return;const c=$('sceneCv'),g=c.getContext('2d'),sl=scn.list[scn.i],k=sl.girl||'kyeop',b=Math.sin(t/300)*4,mc=sl.mc||'#7b4bd1';g.clearRect(0,0,320,240);
+function baby(g,x,y,sc,mood){g.save();g.translate(x,y);g.scale(sc||1,sc||1);
+ g.fillStyle='#bfe3ff';g.beginPath();g.ellipse(4,4,22,14,-.25,0,7);g.fill();g.strokeStyle='#8cc8f0';g.lineWidth=2;g.stroke();
+ g.strokeStyle='#8cc8f0';g.beginPath();g.moveTo(-4,-6);g.quadraticCurveTo(6,6,20,0);g.stroke();
+ g.fillStyle='#ffe0c7';g.beginPath();g.arc(-10,-4,10.5,0,7);g.fill();
+ g.strokeStyle='#2b1a12';g.lineWidth=1.6;g.beginPath();g.moveTo(-12,-14);g.quadraticCurveTo(-9,-19,-6,-14);g.stroke();
+ g.fillStyle='rgba(255,120,140,.5)';g.beginPath();g.arc(-15,-1,2.6,0,7);g.arc(-5,-1,2.6,0,7);g.fill();
+ g.strokeStyle='#2b2118';g.fillStyle='#2b2118';g.lineWidth=1.6;
+ if(mood==='cry'){g.beginPath();g.moveTo(-15,-7);g.lineTo(-12,-5);g.moveTo(-5,-7);g.lineTo(-8,-5);g.stroke();g.beginPath();g.ellipse(-10,2,2.6,3.2,0,0,7);g.fill();
+  g.fillStyle='#7fd3ff';g.beginPath();g.arc(-17,0,1.8,0,7);g.arc(-3,0,1.8,0,7);g.fill()}
+ else if(mood==='happy'){g.beginPath();g.arc(-13.5,-5,2,Math.PI*1.1,Math.PI*1.9);g.stroke();g.beginPath();g.arc(-6.5,-5,2,Math.PI*1.1,Math.PI*1.9);g.stroke();g.beginPath();g.arc(-10,0,3,.15*Math.PI,.85*Math.PI);g.stroke()}
+ else{g.beginPath();g.arc(-13.5,-5,2,.1*Math.PI,.9*Math.PI);g.stroke();g.beginPath();g.arc(-6.5,-5,2,.1*Math.PI,.9*Math.PI);g.stroke();g.fillStyle='#ffb3c7';g.beginPath();g.arc(-10,1.5,2.4,0,7);g.fill()}
+ g.restore()}
+function mom(g,x,y,mood,bm,sc){sc=sc||1;girl(g,x,y,'yep',mood,sc);baby(g,x+4*sc,y-34*sc,.75*sc,bm||'sleep')}
+function drawScene(t){if(!scn)return;const c=$('sceneCv'),g=c.getContext('2d'),sl=scn.list[scn.i],b=Math.sin(t/300)*4,mc=sl.mc||'#7b4bd1';g.clearRect(0,0,320,240);
  switch(sl.draw){
  case'court':sky(g,'#ffd6e7','#ffeccf');mon(g,95,150+b*.5,38,mc,'love',false,t);g.strokeStyle='#3c8c3a';g.lineWidth=3;g.beginPath();g.moveTo(140,150);g.lineTo(165,128);g.stroke();
   for(let i=0;i<5;i++){g.fillStyle=i%2?'#ff5a8a':'#ff8fb1';g.beginPath();g.arc(167+Math.cos(i*1.26)*6,125+Math.sin(i*1.26)*6,4.5,0,7);g.fill()}g.fillStyle='#ffd54a';g.beginPath();g.arc(167,125,3.5,0,7);g.fill();
-  girl(g,235,208,k,'shy');for(let i=0;i<4;i++)heart(g,60+i*28,70-((t/20+i*30)%50),10,'#ff5a8a');bubble(g,110,40,sl.say||'나랑 결혼해 줘!',-10);break;
+  mom(g,235,208,'shy','sleep');for(let i=0;i<4;i++)heart(g,60+i*28,70-((t/20+i*30)%50),10,'#ff5a8a');bubble(g,110,40,sl.say,-10);break;
  case'reject':sky(g,'#ffe3c2','#fff1d6');mon(g,95,155,38,mc,'sad',false,t);g.strokeStyle='#2b2118';g.lineWidth=3;heart(g,95,92,18,'#ff5a8a');g.beginPath();g.moveTo(95,80);g.lineTo(90,92);g.lineTo(99,97);g.lineTo(94,106);g.stroke();
-  girl(g,235,208,k,'angry');bubble(g,235,62,sl.say||'싫어!',-8);break;
+  mom(g,235,208,'angry','cry');bubble(g,230,52,sl.say,-8);break;
  case'kidnap':sky(g,'#3a2350','#8a4a6a');castle(g,232,206,70,70,'#1d1324');g.fillStyle='rgba(255,255,255,.7)';for(let i=0;i<12;i++){g.fillRect((i*53)%320,(i*37)%120,2,2)}
-  {const x=130+Math.sin(t/500)*10,y=96+b;girl(g,x,y+120,k,'scared',.9);mon(g,x,y,34,mc,'angry',true,t);bubble(g,x+70,y+60,'살려줘!',-20)}break;
- case'archer':sky(g,'#7fb6e6','#ffe1a8');castle(g,210,206,90,80,'#4a3a2b');girl(g,255,140,k,'scared',.45);archerFig(g,80,208,1.1);
+  {const x=125+Math.sin(t/500)*10,y=92+b;girl(g,x-8,y+120,'yep','scared',.9);mon(g,x,y,34,mc,'angry',true,t);baby(g,x+46,y+34,.9,'cry');bubble(g,x+40,y-46,'성굴아!',-14)}break;
+ case'archer':sky(g,'#7fb6e6','#ffe1a8');castle(g,200,206,100,80,'#4a3a2b');girl(g,228,140,'yep','scared',.45);baby(g,272,128,.55,'cry');archerFig(g,80,208,1.1);
   g.save();g.translate(140,120);g.rotate(-.35);g.strokeStyle='#5a3d22';g.lineWidth=3;g.beginPath();g.moveTo(-30,0);g.lineTo(0,0);g.stroke();g.fillStyle='#d9d9d9';g.beginPath();g.moveTo(6,0);g.lineTo(-4,-4);g.lineTo(-4,4);g.closePath();g.fill();g.restore();break;
- case'rescued':sky(g,'#ffd6e7','#fff6d6');mon(g,285,195,18,mc,'dizzy',false,t);archerFig(g,120,208,1.1,true);girl(g,195,208,k,'love');for(let i=0;i<6;i++)heart(g,90+i*26,60+Math.sin(t/250+i)*8,12+(i%2)*4,i%2?'#ff3a6a':'#ff8fb1');break;
- case'both':sky(g,'#9fd0f0','#ffe9b8');castle(g,10,206,70,60,'#6d6257');girl(g,110,208,'kyeop','happy');archerFig(g,170,208,1.1,true);girl(g,235,208,'yep','happy');g.fillStyle='#c9a66b';g.beginPath();g.moveTo(300,206);g.lineTo(320,206);g.lineTo(320,240);g.lineTo(270,240);g.closePath();g.fill();break;
+ case'rescued1':sky(g,'#ffd6e7','#fff6d6');castle(g,250,206,60,60,'#4a3a2b');baby(g,282,128,.5,'cry');archerFig(g,95,208,1.1,true);girl(g,170,208,'yep','love');for(let i=0;i<5;i++)heart(g,70+i*28,60+Math.sin(t/250+i)*8,12+(i%2)*4,i%2?'#ff3a6a':'#ff8fb1');bubble(g,250,60,'응애~',-10);break;
+ case'babytower':sky(g,'#2a1b3d','#6a3d5c');castle(g,150,206,110,95,'#1d1324');g.fillStyle='rgba(255,213,74,.85)';g.fillRect(193,70,24,20);baby(g,205,82,.55,'cry');mon(g,270,170,26,mc,'angry',false,t);
+  archerFig(g,60,208,1);girl(g,105,208,'yep','scared',.85);bubble(g,205,40,'응애~ 엄마!',-4);break;
+ case'rescued2':sky(g,'#ffd6e7','#fff6d6');mon(g,290,198,16,mc,'dizzy',false,t);archerFig(g,105,208,1.1,true);mom(g,185,208,'love','happy');for(let i=0;i<6;i++)heart(g,80+i*28,56+Math.sin(t/250+i)*8,12+(i%2)*4,i%2?'#ff3a6a':'#ff8fb1');break;
+ case'family':sky(g,'#9fd0f0','#ffe9b8');castle(g,10,206,70,60,'#6d6257');archerFig(g,150,208,1.1,true);mom(g,215,208,'happy','happy');g.fillStyle='#c9a66b';g.beginPath();g.moveTo(290,206);g.lineTo(320,206);g.lineTo(320,240);g.lineTo(255,240);g.closePath();g.fill();break;
  case'finale':sky(g,'#ffcfe1','#fff2c9');g.fillStyle='#c9774a';g.beginPath();g.moveTo(200,120);g.lineTo(290,120);g.lineTo(245,80);g.closePath();g.fill();g.fillStyle='#f6e3bf';g.fillRect(208,120,74,86);g.fillStyle='#7a4a22';g.fillRect(238,160,18,46);g.fillStyle='#ffd54a';g.fillRect(214,132,16,14);g.fillRect(262,132,16,14);
-  girl(g,60,208,'kyeop','love');archerFig(g,115,208,1.05,true);girl(g,165,208,'yep','love');for(let i=0;i<8;i++)heart(g,20+i*38,40+Math.sin(t/260+i*.9)*10,10+(i%3)*4,['#ff3a6a','#ff8fb1','#ff5a36'][i%3]);break;
+  archerFig(g,80,208,1.05,true);mom(g,145,208,'love','happy');for(let i=0;i<8;i++)heart(g,20+i*38,40+Math.sin(t/260+i*.9)*10,10+(i%3)*4,['#ff3a6a','#ff8fb1','#ff5a36'][i%3]);break;
  }}
 const SCENES={
- intro1:[{ch:'1장 · 귀엽순이 구출 작전',draw:'court',girl:'kyeop',say:'귀엽순이, 결혼해 줘!',text:'어느 날, 외눈박이 괴물이 꽃을 들고 귀엽순이를 찾아왔어요.'},
-  {ch:'1장 · 귀엽순이 구출 작전',draw:'reject',girl:'kyeop',say:'싫어! 저리 가!',text:'귀엽순이는 단칼에 거절했어요. 괴물의 마음이 와장창 깨졌어요.'},
-  {ch:'1장 · 귀엽순이 구출 작전',draw:'kidnap',girl:'kyeop',text:'화가 난 괴물은 귀엽순이를 낚아채 마왕성으로 날아가 버렸어요!'},
-  {ch:'1장 · 귀엽순이 구출 작전',draw:'archer',girl:'kyeop',text:'궁수님, 블록 성벽을 부수고 귀엽순이를 구해 주세요! 30판 안에 구할 수 있고, 판마다 괴물을 활로 맞히면 더 빨리 구해요.',btn:'구하러 가자!'}],
- rescue1:[{ch:'1장 완료',draw:'rescued',girl:'kyeop',text:'귀엽순이를 구했어요! "고마워요, 나의 궁수님 ♥"',btn:'다음 이야기'}],
- intro2:[{ch:'2장 · 예쁜순이 구출 작전',draw:'court',girl:'yep',mc:'#d1443a',say:'예쁜순이, 내 왕비가 돼 줘!',text:'그런데 이번엔 더 크고 무서운 빨간 괴물이 예쁜순이 앞에 나타났어요.'},
-  {ch:'2장 · 예쁜순이 구출 작전',draw:'reject',girl:'yep',mc:'#d1443a',say:'흥, 꿈도 꾸지 마!',text:'예쁜순이도 콧방귀를 뀌며 거절했어요.'},
-  {ch:'2장 · 예쁜순이 구출 작전',draw:'kidnap',girl:'yep',mc:'#d1443a',text:'빨간 괴물은 예쁜순이를 들쳐 메고 더 깊은 마왕성으로 사라졌어요!'},
-  {ch:'2장 · 예쁜순이 구출 작전',draw:'archer',girl:'yep',text:'다시 활을 들 시간! 60판까지 예쁜순이를 구해요. 활을 잘 쏘면 더 빨리!',btn:'구하러 가자!'}],
- rescue2:[{ch:'2장 완료',draw:'rescued',girl:'yep',mc:'#d1443a',text:'예쁜순이도 구했어요! "역시 나의 궁수님 ♥"',btn:'다음 이야기'}],
- intro3:[{ch:'3장 · 집으로',draw:'both',text:'귀엽순이와 예쁜순이를 데리고 마왕성을 탈출해요. 100판까지 무사히 집에 돌아가요!',btn:'출발!'}],
- finale:[{ch:'마지막 이야기',draw:'finale',text:'드디어 집에 도착! 귀엽순이 예쁜순이, 언제나 사랑해요 ♥',btn:'끝'}]};
+ intro1:[{ch:'1장 · 예쁜순이 구출 작전',draw:'court',say:'예쁜순이, 결혼해 줘!',text:'어느 날, 외눈박이 괴물이 꽃을 들고 예쁜순이를 찾아왔어요. 예쁜순이 품에는 갓난아기 성굴이가 새근새근 자고 있었지요.'},
+  {ch:'1장 · 예쁜순이 구출 작전',draw:'reject',say:'싫어! 저리 가!',text:'예쁜순이는 단칼에 거절했어요. 괴물의 마음이 와장창 깨졌고, 놀란 성굴이가 으앙 울음을 터뜨렸어요.'},
+  {ch:'1장 · 예쁜순이 구출 작전',draw:'kidnap',text:'화가 난 괴물은 예쁜순이와 아기 성굴이를 한꺼번에 낚아채 마왕성으로 데려가 버렸어요!'},
+  {ch:'1장 · 예쁜순이 구출 작전',draw:'archer',text:'궁수님, 블록 성벽을 부수고 먼저 예쁜순이를 구해 주세요! 30판 안에 구할 수 있고, 보너스 게임을 잘하면 더 빨라요.',btn:'구하러 가자!'}],
+ rescue1:[{ch:'1장 완료',draw:'rescued1',text:'예쁜순이를 구했어요! "고마워요, 나의 궁수님 ♥ 그런데 우리 성굴이가 아직 탑에 갇혀 있어요!"',btn:'다음 이야기'}],
+ intro2:[{ch:'2장 · 아기 성굴이 구출 작전',draw:'babytower',mc:'#d1443a',text:'갓난아기 성굴이는 빨간 괴물이 지키는 높은 탑 꼭대기에서 엄마를 찾으며 울고 있어요. 60판까지 성굴이를 구해요!',btn:'성굴이 구하러!'}],
+ rescue2:[{ch:'2장 완료',draw:'rescued2',mc:'#d1443a',text:'성굴이도 구했어요! 엄마 품에 다시 안긴 성굴이가 방긋 웃어요.',btn:'다음 이야기'}],
+ intro3:[{ch:'3장 · 집으로',draw:'family',text:'이제 예쁜순이와 성굴이를 데리고 마왕성을 탈출해요. 100판까지 무사히 집으로!',btn:'출발!'}],
+ finale:[{ch:'마지막 이야기',draw:'finale',text:'드디어 집에 도착! 예쁜순이, 성굴이, 언제나 사랑해 ♥',btn:'끝'}]};
 let scn=null;
 function playScene(key,done){scn={list:SCENES[key],i:0,done};$('ov').hidden=true;$('scene').hidden=false;showSlide()}
 function showSlide(){const sl=scn.list[scn.i];$('sceneCh').textContent=sl.ch||'';$('sceneTx').textContent=sl.text;$('sceneNext').textContent=scn.i<scn.list.length-1?'다음':(sl.btn||'시작!')}
@@ -644,8 +657,8 @@ fit($('sceneCv'),320,240);
 
 /* 보너스 미니게임 */
 const GAMES=['arch','whack','catch','chest','memory'];let mg=null,lastGame='';
-function girlKind(){return chOf(level)===1?'yep':'kyeop'}
-function girlName(){return chOf(level)===1?'예쁜순이':'귀엽순이'}
+function girlKind(){return 'yep'}
+function girlName(){return chOf(level)===1?'성굴이':'예쁜순이'}
 function monCol(){return ['#7b4bd1','#d1443a','#4f7d66'][chOf(level)]}
 function enterArch(){let g;do g=GAMES[Math.random()*GAMES.length|0];while(g===lastGame);lastGame=g;if(g==='arch'){mg=null;startArchery();return}startMini(g)}
 function startMini(type){state='archIntro';ar.hidden=false;arch=null;snd.chime();const lv=level,gn=girlName();
@@ -656,7 +669,7 @@ function startMini(type){state='archIntro';ar.hidden=false;arch=null;snd.chime()
   tt='하트 받기!';tx=`성에 갇힌 ${gn}가 하트를 던져 줘요. 화면을 누른 채 좌우로 움직여 바구니로 받고, 괴물 폭탄은 피하세요!`}
  else if(type==='chest'){mg.star=Math.random()*3|0;mg.order=[0,1,2];const n=5+Math.min(10,lv/4|0);mg.swaps=[];for(let i=0;i<n;i++){const a=Math.random()*3|0;let b;do b=Math.random()*3|0;while(b===a);mg.swaps.push([a,b])}
   mg.swapDur=Math.max(220,480-lv*5);mg.si=0;mg.sp=0;tt='보물상자 고르기!';tx='별이 든 상자를 잘 보세요. 상자가 섞인 뒤 별이 든 상자를 고르면 대박!'}
- else{mg.dur=35000;mg.target=6;const ids=['kyeop','yep','mon','gem','heart','bomb'];const deck=ids.concat(ids);for(let i=deck.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[deck[i],deck[j]]=[deck[j],deck[i]]}
+ else{mg.dur=35000;mg.target=6;const ids=['baby','yep','mon','gem','heart','bomb'];const deck=ids.concat(ids);for(let i=deck.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[deck[i],deck[j]]=[deck[j],deck[i]]}
   mg.cards=deck.map((id,i)=>({id,x:20+(i%3)*90,y:120+(i/3|0)*112,open:false,done:false}));mg.openI=[];mg.lock=0;tt='카드 짝 맞추기!';tx='카드를 두 장씩 뒤집어 같은 그림을 찾아요. 35초 안에 많이 찾을수록 좋아요.'}
  showOv(tt,tx,'시작!')}
 function miniBegin(){state='arch';$('ov').hidden=true;mg.phase=mg.type==='chest'?'show':'play';mg.t=0}
@@ -692,7 +705,7 @@ function endMini(){const m=mg;if(!m||state!=='arch')return;state='archEnd';
 function chestArt(g,x,y,open,star,t){g.fillStyle='#7a4a22';rr(g,x-34,y-22,68,46,6);g.fill();g.fillStyle='#ffd54a';g.fillRect(x-34,y-6,68,6);g.fillRect(x-5,y-10,10,14);
  g.save();g.translate(x-34,y-22);g.rotate(open?-.9:0);g.fillStyle='#9a5d2b';rr(g,0,-16,68,18,6);g.fill();g.fillStyle='#ffd54a';g.fillRect(0,-4,68,4);g.restore();
  if(open&&star){g.fillStyle='#ffe066';g.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr0=i%2?8:18;g.lineTo(x+Math.cos(a)*rr0,y-30+Math.sin(a)*rr0+Math.sin(t/150)*3)}g.closePath();g.fill()}}
-function memFace(g,id,cx,cy,t){if(id==='kyeop'||id==='yep')girl(g,cx,cy+40,id,'happy',.55);else if(id==='mon')mon(g,cx,cy,20,'#7b4bd1','happy',false,t);else if(id==='gem')gemArt(g,cx-20,cy-20,40,t);else if(id==='heart')heart(g,cx,cy+4,30,'#ff3a6a');else icon(g,'bomb',cx-20,cy-20,40,t)}
+function memFace(g,id,cx,cy,t){if(id==='baby')baby(g,cx+6,cy+4,1.35,'happy');else if(id==='yep')girl(g,cx,cy+40,id,'happy',.55);else if(id==='mon')mon(g,cx,cy,20,'#7b4bd1','happy',false,t);else if(id==='gem')gemArt(g,cx-20,cy-20,40,t);else if(id==='heart')heart(g,cx,cy+4,30,'#ff3a6a');else icon(g,'bomb',cx-20,cy-20,40,t)}
 function drawMini(t){const g=ax,m=mg;if(!m)return;g.save();if(m.shake>.5)g.translate((Math.random()-.5)*m.shake,(Math.random()-.5)*m.shake);
  const bg={whack:['#9fd36b','#5c8f35'],catch:['#2a1b3d','#6a3d5c'],chest:['#3b2458','#1d1324'],memory:['#ffd6e7','#ffeccf']}[m.type];const gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,bg[0]);gr.addColorStop(1,bg[1]);g.fillStyle=gr;g.fillRect(-10,-10,W+20,H+20);
  const light=m.type==='memory'||m.type==='whack';g.textAlign='left';g.font='22px "Black Han Sans",sans-serif';g.fillStyle=light?'#2b2118':'#ffd54a';
@@ -701,7 +714,7 @@ function drawMini(t){const g=ax,m=mg;if(!m)return;g.save();if(m.shake>.5)g.trans
   g.textAlign='right';g.font='900 18px "Noto Sans KR",sans-serif';g.fillStyle=light?'#2b2118':'#fff';g.fillText((m.type==='memory'?'짝 ':m.type==='whack'?'잡음 ':'하트 ')+m.score+'/'+m.target,W-12,32)}
  if(m.type==='whack'){for(const h of m.holes){g.fillStyle='#3a2a1a';g.beginPath();g.ellipse(h.x,h.y+22,38,13,0,0,7);g.fill();
    if(h.up){const rise=Math.min(1,(m.t-h.t0)/110),fall=h.until-m.t<110?Math.max(0,(h.until-m.t)/110):1,k=Math.min(rise,fall);g.save();g.beginPath();g.rect(h.x-50,h.y-90,100,112);g.clip();
-    if(h.kind==='girl')girl(g,h.x,h.y+62-(k*58),girlKind(),h.hit?'angry':'happy',.62);else mon(g,h.x,h.y+44-(k*48),26,monCol(),h.hit?'dizzy':'angry',false,t);g.restore()}
+    if(h.kind==='girl'){if(chOf(level)===1)baby(g,h.x+8,h.y+30-(k*44),1.3,h.hit?'cry':'happy');else girl(g,h.x,h.y+62-(k*58),girlKind(),h.hit?'angry':'happy',.62)}else mon(g,h.x,h.y+44-(k*48),26,monCol(),h.hit?'dizzy':'angry',false,t);g.restore()}
    g.fillStyle='#6b4a2a';g.beginPath();g.ellipse(h.x,h.y+26,40,10,0,0,Math.PI);g.fill()}}
  else if(m.type==='catch'){castle(g,W/2-60,200,120,40,'#1d1324');girl(g,m.gx,170,girlKind(),'happy',.5);mon(g,26,70,16,monCol(),'angry',false,t);mon(g,W-26,70,16,monCol(),'angry',false,t);
   for(const o of m.objs){if(o.bomb)icon(g,'bomb',o.x-14,o.y-14,28,t);else heart(g,o.x,o.y,20,'#ff3a6a')}
