@@ -133,7 +133,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
    <tr><td>판 톡</td><td>그 칸 맨 위 블록을 화살로 깨기 (줄을 지우면 화살 충전)</td></tr>
   </table>
   <h3>아이템</h3>
-  <p>폭탄은 주변을 터뜨리고, 색깔은 같은 색 블록을 지우고, 비행기는 가로 두 줄을 날려요. 오른쪽 가방 버튼을 누르면 지금 떨어지는 블록이 그 아이템으로 바뀌어요.</p>
+  <p>폭탄은 주변을 터뜨리고, 색깔은 닿은 블록과 같은 색을 모두 지우면서 그 아래 칸들을 바닥까지 뚫고, 비행기는 가로 두 줄을 날려요. 오른쪽 가방 버튼을 누르면 지금 떨어지는 블록이 그 아이템으로 바뀌어요.</p>
   <h3>보너스 활쏘기</h3>
   <p>블록 20개마다 열려요. 화면 아무 데나 꾹 눌러 아래로 당겼다 놓으면 위로 쏴요. 솟구치는 괴물 몸통을 맞히면 아이템 1개, 눈을 맞히면 치명타로 2개!</p>
   <h3>보스전</h3>
@@ -275,9 +275,12 @@ async function useItem(type,[r,c],own){let kill=[],rows=[];
  floats.push({text:NAME[type],x:c*S+S/2,y:r*S,t:0});
  if(type==='bomb'){for(let y=r-2;y<=r+2;y++)for(let x=c-2;x<=c+2;x++)if(y>=0&&y<ROWS&&x>=0&&x<COLS&&(y-r)**2+(x-c)**2<=5&&board[y][x])kill.push([y,x]);if(!calm)shake=16;snd.boom()}
  else if(type==='rain'){const mine=new Set(own.map(([y,x])=>y*COLS+x));let target=null;
-  if(r+1<ROWS&&board[r+1][c]&&!board[r+1][c].gem&&!mine.has((r+1)*COLS+c))target=board[r+1][c].c;
+  for(let y=r+1;y<ROWS&&!target;y++){const b=board[y][c];if(b&&!mine.has(y*COLS+c))target=b.gem?JUNK:b.c}
   if(!target){const cnt={};let mx=0;for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++){const b=board[y][x];if(b&&!b.gem&&!mine.has(y*COLS+x)){cnt[b.c]=(cnt[b.c]||0)+1;if(cnt[b.c]>mx){mx=cnt[b.c];target=b.c}}}}
-  for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++){const b=board[y][x];if(b&&((!b.gem&&b.c===target)||mine.has(y*COLS+x)))kill.push([y,x])}snd.chime()}
+  const seen=new Set();const add=(y,x)=>{const k=y*COLS+x;if(!seen.has(k)&&board[y][x]){seen.add(k);kill.push([y,x])}};
+  for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++){const b=board[y][x];if(b&&((!b.gem&&b.c===target)||mine.has(y*COLS+x)))add(y,x)}
+  for(const[oy,ox]of own)for(let y=oy+1;y<ROWS;y++)add(y,ox);
+  snd.chime()}
  else{rows=[r];if(r+1<ROWS)rows.push(r+1);planes.push({y:r,t:0});snd.whoosh();await sleep(360);
   for(const y of rows)for(let x=0;x<COLS;x++)if(board[y][x])kill.push([y,x])}
  if(!kill.length)return;targetDirty=true;
