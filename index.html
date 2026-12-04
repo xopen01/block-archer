@@ -130,7 +130,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
  <div class="help-in">
   <h2>도움말</h2>
   <h3>목표</h3>
-  <p>괴물에게 납치된 귀엽순이(1~30판)와 예쁜순이(31~60판)를 구하고, 100판까지 함께 집으로 돌아가는 이야기예요. 판마다 보석을 모두 깨면 클리어! 보너스 활쏘기에서 괴물을 맞힐수록 구출이 빨라져서, 매번 다 맞히면 20판 만에 구할 수 있어요.</p><p>정해진 블록 수 안에 줄을 꽉 채워 지우면서 바닥에 박힌 보석을 모두 깨면 스테이지 클리어예요. 3판마다 보스전이 있고, 100판을 깨면 완주! 30판까지는 쉽고 아이템도 넉넉해요. 31판부터 진짜 실력 싸움!</p>
+  <p>괴물에게 납치된 귀엽순이(1~30판)와 예쁜순이(31~60판)를 구하고, 100판까지 함께 집으로 돌아가는 이야기예요. 판마다 보석을 모두 깨면 클리어! 보너스 게임을 잘할수록 구출이 빨라져서, 매번 완벽하게 하면 20판 만에 구할 수 있어요.</p><p>정해진 블록 수 안에 줄을 꽉 채워 지우면서 바닥에 박힌 보석을 모두 깨면 스테이지 클리어예요. 3판마다 보스전이 있고, 100판을 깨면 완주! 30판까지는 쉽고 아이템도 넉넉해요. 31판부터 진짜 실력 싸움!</p>
   <h3>조작</h3>
   <table>
    <tr><td>◀ ▶</td><td>옆으로 이동 (꾹 누르면 계속)</td></tr>
@@ -143,8 +143,9 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
   </table>
   <h3>아이템</h3>
   <p>폭탄은 주변을 터뜨리고, 색깔은 줄을 먼저 깬 다음 닿은 블록과 같은 색 블록을 모두 지우고, 비행기는 가로 두 줄을 날려요. 오른쪽 가방 버튼을 누르면 지금 떨어지는 블록이 그 아이템으로 바뀌어요.</p>
-  <h3>보너스 활쏘기</h3>
-  <p>판을 깰 때마다 열려요. 화면 아무 데나 꾹 눌러 아래로 당겼다 놓으면 위로 쏴요. 솟구치는 괴물 몸통을 맞히면 아이템 2개, 눈을 맞히면 치명타로 3개! (31판부터는 1개·2개)</p>
+  <h3>보너스 게임</h3>
+  <p>판을 깰 때마다 다섯 가지 중 하나가 무작위로 나와요. 괴물 두더지 잡기(튀어나오는 괴물 톡톡, 순이는 누르면 안 돼요), 하트 받기(바구니로 하트 받고 폭탄 피하기), 보물상자 고르기(섞인 상자 중 별 상자 찾기), 카드 짝 맞추기, 그리고 활쏘기. 잘할수록 구출이 빨라지고 아이템도 많이 줘요.</p>
+  <p>활쏘기는 화면 아무 데나 꾹 눌러 아래로 당겼다 놓으면 위로 쏴요. 솟구치는 괴물 몸통을 맞히면 아이템 2개, 눈을 맞히면 치명타로 3개! (31판부터는 1개·2개)</p>
   <h3>보스전</h3>
   <p>바닥이 조금씩 밀려 올라와요. 줄을 지우거나 활쏘기로 맞히면 보스 체력이 깎여요.</p>
   <h3>보너스와 피버</h3>
@@ -403,7 +404,7 @@ function stageClear(){progress=Math.max(progress,level-1)+1;const h=stackH(),n=l
  if(extra){const g2=giveRandom(extra);for(const k of ITEMS)got[k]+=g2[k]}
  const g=ITEMS.filter(k=>got[k]).map(k=>KOR[k]+' '+got[k]).join(' · ');
  const nt=(level+1)%3===0?'보스전':'보석 깨기';
- showOv(stype==='boss'?'보스 격파!':'스테이지 '+level+' 클리어!',`등급 ${grade}! 보너스 +${bp} (모은 보너스 ${bonusPts}/${BONUS_STEP})${extra?' → 보너스 아이템 '+extra+'개!':''} ${left?'블록 '+left+'개 남김. ':''}가방에 넣은 아이템: ${g}. ${rescueLeft()<=0?(chOf(level)<2?CH_NAME[chOf(level)]+' 구출 직전! 마지막 활쏘기를 하고 구하러 가요.':'집이 코앞이에요! 마지막 활쏘기!'):rescueLabel()+' '+rescueLeft()+'판! 이제 보너스 활쏘기로 괴물을 맞히면 구출이 더 빨라져요.'}`,'보너스 활쏘기')}
+ showOv(stype==='boss'?'보스 격파!':'스테이지 '+level+' 클리어!',`등급 ${grade}! 보너스 +${bp} (모은 보너스 ${bonusPts}/${BONUS_STEP})${extra?' → 보너스 아이템 '+extra+'개!':''} ${left?'블록 '+left+'개 남김. ':''}가방에 넣은 아이템: ${g}. ${rescueLeft()<=0?(chOf(level)<2?CH_NAME[chOf(level)]+' 구출 직전! 마지막 보너스 게임을 하고 구하러 가요.':'집이 코앞이에요! 마지막 보너스 게임!'):rescueLabel()+' '+rescueLeft()+'판! 이제 보너스 게임! 잘할수록 구출이 더 빨라져요.'}`,'보너스 게임')}
 function nextStage(pen){level=Math.min(FINAL,Math.floor(progress+1e-9)+1);setupStage();if(pen)addJunk(1,true);if(level<=EASY){autoLeft+=3;since=2}saveGame();makeTarget();hold=null;canHold=true;gT=0;acc=0;$('ov').hidden=true;state='play';
  const nw=NEWS[level];floats.push({text:'스테이지 '+level+'!',x:W/2,y:H/2-20,t:-300});if(nw)floats.push({text:nw.length>14?nw.slice(0,14)+'…':nw,x:W/2,y:H/2+52,t:-600});floats.push({text:stype==='boss'?'보스 등장! 바닥이 올라와요':'블록 '+stageLimit+'개 안에 보석!',x:W/2,y:H/2+16,t:-300});
  if(pendingArch){pendingArch=false;enterArch();return}
@@ -416,9 +417,9 @@ function windName(w){w=Math.abs(w);return w<.2?'무풍':w<.7?'약한 바람':w<1
 function makeArch(){const str=Math.min(2.5,1.3+.12*level+(level>=12?.3:0)),n=3;
  arch={streaks:Array.from({length:14},()=>({x:Math.random()*W,y:40+Math.random()*(GY-80),l:10+Math.random()*20})),str,wind:rollWind(str),
   boss:stype==='boss'&&bossHP>0,left:n,total:n,res:[],got:{bomb:0,rain:0,plane:0},stuck:[],fly:null,pull:null,ready:false,txt:[],t:0,mons:[],spawnT:300,maxM:level>=6?2:1}}
-function enterArch(){state='archIntro';makeArch();ar.hidden=false;snd.chime();
+function startArchery(){state='archIntro';makeArch();ar.hidden=false;snd.chime();
  showOv('보너스 활쏘기!',`스테이지 ${level} · 화살 ${arch.total}발. 괴물이 땅에서 솟구쳐 올라와요. 궁수는 가운데에서 위로 쏴요. 화면 아무 데나 꾹 눌러 아래로 당겼다 놓으면 반대 방향으로 날아가요. 몸통을 맞히면 아이템, 눈을 맞히면 치명타! 맞힐 때마다 구출이 빨라져요.`+(arch.boss?' 보스전이라 맞힐 때마다 보스 체력도 깎여요.':''),'활 들기')}
-function beginArch(){state='arch';$('ov').hidden=true;arch.ready=true}
+function beginArch(){if(mg){miniBegin();return}state='arch';$('ov').hidden=true;arch.ready=true}
 function shot(res){const a=arch;a.res.push(res);a.left--;let msg,c='#ffd54a';
  if(res==='crit'){const cn=level<=EASY?3:2,g2=giveRandom(cn);for(const k of ITEMS)a.got[k]+=g2[k];score+=600*level;msg='치명타! 아이템 '+cn+'개';c='#ff5a36';snd.chime();if(!calm)shake=8}
  else if(res==='hit'){const hn=level<=EASY?2:1,g2=giveRandom(hn);for(const k of ITEMS)a.got[k]+=g2[k];score+=150*level;msg='명중! 아이템 '+hn+'개';snd.thud()}
@@ -431,7 +432,7 @@ function endArch(){const a=arch,miss=a.res.every(r=>r==='miss');a.penalty=miss&&
  const crit=a.res.filter(r=>r==='crit').length,hit=a.res.filter(r=>r==='hit').length;
  const got=ITEMS.filter(k=>a.got[k]).map(k=>KOR[k]+' '+a.got[k]).join(' · ');
  showOv(miss?'아쉽다!':crit?'치명타 '+crit+'번!':'보너스 끝',`명중 ${hit} · 치명타 ${crit}. `+(got?'가방에 넣었어요: '+got+'.':'얻은 아이템이 없어요.')+(a.penalty?' 모두 빗나가서 다음 판에 쓰레기 줄 1줄이 올라와요.':'')+` ${rescueLabel()} ${rescueLeft()}판 남았어요.`,rescueLeft()<=0?(chOf(level)<2?CH_NAME[chOf(level)]+' 구하러!':'집으로!'):'다음 판으로')}
-function backToTetris(){ar.hidden=true;$('ov').hidden=true;const pen=arch&&arch.penalty;arch=null;
+function backToTetris(){ar.hidden=true;$('ov').hidden=true;const pen=arch&&arch.penalty;arch=null;mg=null;
  const ch=chOf(level),ce=CH_END[ch];
  if(progress>=ce-1e-9){progress=ce;if(ce>=FINAL){finale();return}
   state='scene';playScene(ch===0?'rescue1':'rescue2',()=>playScene(ch===0?'intro2':'intro3',()=>nextStage(false)));return}
@@ -439,8 +440,9 @@ function backToTetris(){ar.hidden=true;$('ov').hidden=true;const pen=arch&&arch.
 function finale(){state='scene';cur=null;busy=false;clearSave();if(score>best){best=score;try{localStorage.setItem('itetris-best',best)}catch(e){}}
  playScene('finale',()=>{state='over';showOv('100판 완주!',`귀엽순이와 예쁜순이를 모두 구해서 집에 왔어요! 최종 점수 ${score.toLocaleString()}점 · 최고 ${best.toLocaleString()}점`,'처음부터 다시');$('home').hidden=false})}
 function apos(e){const b=ar.getBoundingClientRect();return[(e.clientX-b.left)*W/b.width,(e.clientY-b.top)*H/b.height]}
-ar.addEventListener('pointerdown',e=>{if(state!=='arch'||!arch.ready||arch.fly)return;e.preventDefault();audio();const[x,y]=apos(e);arch.pull={sx:x,sy:y,x,y};try{ar.setPointerCapture(e.pointerId)}catch(_){}});
-ar.addEventListener('pointermove',e=>{if(!arch||!arch.pull)return;const[x,y]=apos(e);arch.pull.x=x;arch.pull.y=y});
+ar.addEventListener('pointerdown',e=>{if(mg){if(state==='arch'){e.preventDefault();audio();const[x,y]=apos(e);miniTap(x,y);try{ar.setPointerCapture(e.pointerId)}catch(_){}}return}
+ if(state!=='arch'||!arch||!arch.ready||arch.fly)return;e.preventDefault();audio();const[x,y]=apos(e);arch.pull={sx:x,sy:y,x,y};try{ar.setPointerCapture(e.pointerId)}catch(_){}});
+ar.addEventListener('pointermove',e=>{if(mg&&mg.type==='catch'&&state==='arch'){const[x]=apos(e);mg.bx=Math.max(40,Math.min(W-40,x));return}if(!arch||!arch.pull)return;const[x,y]=apos(e);arch.pull.x=x;arch.pull.y=y});
 function aim(p){const dx=p.sx-p.x,dy=p.sy-p.y,d=Math.hypot(dx,dy),pw=Math.min(1,d/90);return{pw,ang:Math.atan2(dy,dx)}}
 function release(){const a=arch;if(!a||!a.pull)return;const{pw,ang}=aim(a.pull);a.pull=null;if(pw<.12)return;
  const sp=pw*VMAX;a.fly={x:AX+Math.cos(ang)*20,y:AY+Math.sin(ang)*20,vx:Math.cos(ang)*sp,vy:Math.sin(ang)*sp};a.ready=false;snd.twang()}
@@ -638,6 +640,85 @@ $('sceneNext').addEventListener('click',()=>{audio();if(!scn)return;scn.i++;if(s
 $('sceneSkip').addEventListener('click',()=>{if(scn)endScene()});
 fit($('sceneCv'),320,240);
 
+/* 보너스 미니게임 */
+const GAMES=['arch','whack','catch','chest','memory'];let mg=null,lastGame='';
+function girlKind(){return chOf(level)===1?'yep':'kyeop'}
+function girlName(){return chOf(level)===1?'예쁜순이':'귀엽순이'}
+function monCol(){return ['#7b4bd1','#d1443a','#4f7d66'][chOf(level)]}
+function enterArch(){let g;do g=GAMES[Math.random()*GAMES.length|0];while(g===lastGame);lastGame=g;if(g==='arch'){mg=null;startArchery();return}startMini(g)}
+function startMini(type){state='archIntro';ar.hidden=false;arch=null;snd.chime();const lv=level,gn=girlName();
+ mg={type,t:0,phase:'intro',score:0,txt:[],shake:0};let tt,tx;
+ if(type==='whack'){mg.dur=12000;mg.target=12;mg.spawnT=300;mg.holes=[];for(let r=0;r<3;r++)for(let c=0;c<3;c++)mg.holes.push({x:60+c*90,y:250+r*125,up:false,t0:0,until:0,kind:'mon',hit:0});
+  tt='괴물 두더지 잡기!';tx=`12초 동안 구멍에서 튀어나오는 괴물을 톡톡 눌러 잡아요. ${gn}가 튀어나오면 누르면 안 돼요! 많이 잡을수록 구출이 빨라져요.`}
+ else if(type==='catch'){mg.dur=15000;mg.target=12;mg.bx=W/2;mg.objs=[];mg.dropT=400;mg.gx=W/2;
+  tt='하트 받기!';tx=`성에 갇힌 ${gn}가 하트를 던져 줘요. 화면을 누른 채 좌우로 움직여 바구니로 받고, 괴물 폭탄은 피하세요!`}
+ else if(type==='chest'){mg.star=Math.random()*3|0;mg.order=[0,1,2];const n=5+Math.min(10,lv/4|0);mg.swaps=[];for(let i=0;i<n;i++){const a=Math.random()*3|0;let b;do b=Math.random()*3|0;while(b===a);mg.swaps.push([a,b])}
+  mg.swapDur=Math.max(220,480-lv*5);mg.si=0;mg.sp=0;tt='보물상자 고르기!';tx='별이 든 상자를 잘 보세요. 상자가 섞인 뒤 별이 든 상자를 고르면 대박!'}
+ else{mg.dur=35000;mg.target=6;const ids=['kyeop','yep','mon','gem','heart','bomb'];const deck=ids.concat(ids);for(let i=deck.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[deck[i],deck[j]]=[deck[j],deck[i]]}
+  mg.cards=deck.map((id,i)=>({id,x:20+(i%3)*90,y:120+(i/3|0)*112,open:false,done:false}));mg.openI=[];mg.lock=0;tt='카드 짝 맞추기!';tx='카드를 두 장씩 뒤집어 같은 그림을 찾아요. 35초 안에 많이 찾을수록 좋아요.'}
+ showOv(tt,tx,'시작!')}
+function miniBegin(){state='arch';$('ov').hidden=true;mg.phase=mg.type==='chest'?'show':'play';mg.t=0}
+function miniTap(x,y){const m=mg;if(!m)return;
+ if(m.type==='whack'&&m.phase==='play'){for(const h of m.holes){if(h.up&&!h.hit&&Math.hypot(x-h.x,y-(h.y-6))<44){h.hit=m.t;h.until=m.t+260;
+   if(h.kind==='girl'){m.score=Math.max(0,m.score-2);m.txt.push({text:'앗! '+girlName()+'예요',c:'#ff8fb1',t:0,x:h.x,y:h.y-50});snd.junk();m.shake=10}
+   else{m.score++;m.txt.push({text:'+1',c:'#ffd54a',t:0,x:h.x,y:h.y-50});snd.thud();burstA(h.x,h.y-10,monCol())}return}}}
+ else if(m.type==='catch'&&m.phase==='play')m.bx=Math.max(40,Math.min(W-40,x));
+ else if(m.type==='chest'&&m.phase==='pick'){const slot=x<105?0:x<195?1:2;const pick=m.order[slot];m.pick=slot;m.win=pick===m.star;m.score=m.win?1:0;m.phase='reveal';m.t=0;m.win?snd.chime():snd.thud()}
+ else if(m.type==='memory'&&m.phase==='play'&&!m.lock){for(const[i,c]of m.cards.entries()){if(!c.open&&!c.done&&x>c.x&&x<c.x+80&&y>c.y&&y<c.y+100){c.open=true;m.openI.push(i);snd.move();
+   if(m.openI.length===2){const[a,b]=m.openI.map(k=>m.cards[k]);if(a.id===b.id){a.done=b.done=true;m.score++;m.openI=[];snd.chime();if(m.score>=6){m.phase='done';setTimeout(endMini,600)}}else{m.lock=1;setTimeout(()=>{a.open=b.open=false;m.openI=[];m.lock=0},650)}}break}}}}
+const apart=[];function burstA(x,y,c){for(let i=0;i<10;i++)apart.push({x,y,vx:(Math.random()-.5)*.5,vy:-Math.random()*.5,life:500,c})}
+function stepMini(dt){const m=mg;m.t+=dt;for(const x of m.txt)x.t+=dt;m.txt=m.txt.filter(x=>x.t<900);m.shake*=.85;
+ for(const p of apart){p.life-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=.0015*dt}for(let i=apart.length-1;i>=0;i--)if(apart[i].life<=0)apart.splice(i,1);
+ if(m.type==='whack'&&m.phase==='play'){const up=m.holes.filter(h=>h.up).length,maxUp=level>20?3:2;
+  for(const h of m.holes)if(h.up&&m.t>h.until)h.up=false;
+  m.spawnT-=dt;if(m.spawnT<=0&&up<maxUp){const free=m.holes.filter(h=>!h.up);const h=free[Math.random()*free.length|0];h.up=true;h.hit=0;h.t0=m.t;h.until=m.t+Math.max(520,1050-level*9);h.kind=Math.random()<.16?'girl':'mon';m.spawnT=300+Math.random()*400}
+  if(m.t>=m.dur){m.phase='done';endMini()}}
+ else if(m.type==='catch'&&m.phase==='play'){m.gx=W/2+Math.sin(m.t/700)*90;m.dropT-=dt;
+  if(m.dropT<=0){const bomb=Math.random()<.22;m.objs.push({x:bomb?30+Math.random()*(W-60):m.gx,y:bomb?70:175,vy:.12+Math.min(.12,level*.002),bomb});m.dropT=Math.max(330,600-level*5)+Math.random()*200}
+  for(const o of m.objs){o.y+=o.vy*dt;o.vy+=.00012*dt;if(!o.done&&o.y>H-118&&o.y<H-78&&Math.abs(o.x-m.bx)<44){o.done=true;if(o.bomb){m.score=Math.max(0,m.score-2);m.shake=12;snd.boom();m.txt.push({text:'-2',c:'#ff5a36',t:0,x:m.bx,y:H-140})}else{m.score++;snd.pick();m.txt.push({text:'+1',c:'#ffd54a',t:0,x:m.bx,y:H-140})}}}
+  m.objs=m.objs.filter(o=>!o.done&&o.y<H+20);if(m.t>=m.dur){m.phase='done';endMini()}}
+ else if(m.type==='chest'){if(m.phase==='show'&&m.t>1500){m.phase='shuffle';m.t=0}
+  else if(m.phase==='shuffle'){m.sp=m.t/m.swapDur;if(m.sp>=1){const[a,b]=m.swaps[m.si];[m.order[a],m.order[b]]=[m.order[b],m.order[a]];m.si++;m.t=0;m.sp=0;if(m.si>=m.swaps.length){m.phase='pick'}}}
+  else if(m.phase==='reveal'&&m.t>1400){m.phase='done';endMini()}}
+ else if(m.type==='memory'&&m.phase==='play'&&m.t>=m.dur){m.phase='done';endMini()}}
+function endMini(){const m=mg;if(!m||state!=='arch')return;state='archEnd';
+ const f=m.type==='chest'?(m.win?1:.2):Math.min(1,m.score/m.target);progress+=.5*f;
+ const easy=level<=EASY;let n=m.type==='chest'?(m.win?(easy?4:3):1):Math.round(f*(easy?4:3));if(easy&&n<1)n=1;const got=giveRandom(n);
+ const gs=ITEMS.filter(k=>got[k]).map(k=>KOR[k]+' '+got[k]).join(' · ');
+ const res=m.type==='chest'?(m.win?'별 상자를 찾았어요!':'꽝! 그래도 위로 선물을 줘요.'):m.type==='memory'?`짝 ${m.score}/6개를 찾았어요.`:m.type==='whack'?`괴물 ${m.score}마리를 잡았어요.`:`하트 ${m.score}개를 받았어요.`;
+ showOv(f>=.8?'대성공!':f>=.4?'잘했어요!':'아쉽다!',`${res} `+(gs?'가방에 넣었어요: '+gs+'.':'')+` ${rescueLabel()} ${rescueLeft()}판 남았어요.`,rescueLeft()<=0?(chOf(level)<2?CH_NAME[chOf(level)]+' 구하러!':'집으로!'):'다음 판으로')}
+function chestArt(g,x,y,open,star,t){g.fillStyle='#7a4a22';rr(g,x-34,y-22,68,46,6);g.fill();g.fillStyle='#ffd54a';g.fillRect(x-34,y-6,68,6);g.fillRect(x-5,y-10,10,14);
+ g.save();g.translate(x-34,y-22);g.rotate(open?-.9:0);g.fillStyle='#9a5d2b';rr(g,0,-16,68,18,6);g.fill();g.fillStyle='#ffd54a';g.fillRect(0,-4,68,4);g.restore();
+ if(open&&star){g.fillStyle='#ffe066';g.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr0=i%2?8:18;g.lineTo(x+Math.cos(a)*rr0,y-30+Math.sin(a)*rr0+Math.sin(t/150)*3)}g.closePath();g.fill()}}
+function memFace(g,id,cx,cy,t){if(id==='kyeop'||id==='yep')girl(g,cx,cy+40,id,'happy',.55);else if(id==='mon')mon(g,cx,cy,20,'#7b4bd1','happy',false,t);else if(id==='gem')gemArt(g,cx-20,cy-20,40,t);else if(id==='heart')heart(g,cx,cy+4,30,'#ff3a6a');else icon(g,'bomb',cx-20,cy-20,40,t)}
+function drawMini(t){const g=ax,m=mg;if(!m)return;g.save();if(m.shake>.5)g.translate((Math.random()-.5)*m.shake,(Math.random()-.5)*m.shake);
+ const bg={whack:['#9fd36b','#5c8f35'],catch:['#2a1b3d','#6a3d5c'],chest:['#3b2458','#1d1324'],memory:['#ffd6e7','#ffeccf']}[m.type];const gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,bg[0]);gr.addColorStop(1,bg[1]);g.fillStyle=gr;g.fillRect(-10,-10,W+20,H+20);
+ const light=m.type==='memory'||m.type==='whack';g.textAlign='left';g.font='22px "Black Han Sans",sans-serif';g.fillStyle=light?'#2b2118':'#ffd54a';
+ g.fillText({whack:'괴물 두더지 잡기',catch:'하트 받기',chest:'보물상자 고르기',memory:'카드 짝 맞추기'}[m.type],12,32);
+ if(m.dur){const k=Math.max(0,1-m.t/m.dur)*(m.phase==='intro'?1:1);g.fillStyle='rgba(0,0,0,.2)';g.fillRect(12,44,W-24,8);g.fillStyle='#ff5a36';g.fillRect(12,44,(W-24)*(m.phase==='intro'?1:k),8);
+  g.textAlign='right';g.font='900 18px "Noto Sans KR",sans-serif';g.fillStyle=light?'#2b2118':'#fff';g.fillText((m.type==='memory'?'짝 ':m.type==='whack'?'잡음 ':'하트 ')+m.score+'/'+m.target,W-12,32)}
+ if(m.type==='whack'){for(const h of m.holes){g.fillStyle='#3a2a1a';g.beginPath();g.ellipse(h.x,h.y+22,38,13,0,0,7);g.fill();
+   if(h.up){const rise=Math.min(1,(m.t-h.t0)/110),fall=h.until-m.t<110?Math.max(0,(h.until-m.t)/110):1,k=Math.min(rise,fall);g.save();g.beginPath();g.rect(h.x-50,h.y-90,100,112);g.clip();
+    if(h.kind==='girl')girl(g,h.x,h.y+62-(k*58),girlKind(),h.hit?'angry':'happy',.62);else mon(g,h.x,h.y+44-(k*48),26,monCol(),h.hit?'dizzy':'angry',false,t);g.restore()}
+   g.fillStyle='#6b4a2a';g.beginPath();g.ellipse(h.x,h.y+26,40,10,0,0,Math.PI);g.fill()}}
+ else if(m.type==='catch'){castle(g,W/2-60,200,120,40,'#1d1324');girl(g,m.gx,170,girlKind(),'happy',.5);mon(g,26,70,16,monCol(),'angry',false,t);mon(g,W-26,70,16,monCol(),'angry',false,t);
+  for(const o of m.objs){if(o.bomb)icon(g,'bomb',o.x-14,o.y-14,28,t);else heart(g,o.x,o.y,20,'#ff3a6a')}
+  const bx=m.bx,by=H-96;g.fillStyle='#c98a4a';g.beginPath();g.moveTo(bx-44,by);g.lineTo(bx+44,by);g.lineTo(bx+34,by+34);g.lineTo(bx-34,by+34);g.closePath();g.fill();g.strokeStyle='#7a4a22';g.lineWidth=3;g.stroke();
+  for(let i=-2;i<=2;i++){g.beginPath();g.moveTo(bx+i*16,by+2);g.lineTo(bx+i*13,by+32);g.stroke()}
+  g.fillStyle='rgba(255,255,255,.75)';g.font='700 14px "Noto Sans KR",sans-serif';g.textAlign='center';if(m.phase==='play'&&m.t<2500)g.fillText('누른 채 좌우로 움직여요',W/2,H-30)}
+ else if(m.type==='chest'){const xs=[60,150,240],y=400;
+  for(let slot=0;slot<3;slot++){const id=m.order[slot];let x=xs[slot],yy=y;
+   if(m.phase==='shuffle'&&m.si<m.swaps.length){const[a,b]=m.swaps[m.si],p=Math.min(1,m.sp),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;if(slot===a){x=xs[a]+(xs[b]-xs[a])*e;yy=y-50*Math.sin(Math.PI*e)}else if(slot===b){x=xs[b]+(xs[a]-xs[b])*e;yy=y+30*Math.sin(Math.PI*e)}}
+   const open=m.phase==='show'||(m.phase==='reveal');chestArt(g,x,yy,open,id===m.star,t);
+   if(m.phase==='reveal'&&slot===m.pick){g.strokeStyle=m.win?'#7CFC9A':'#ff5a36';g.lineWidth=4;g.strokeRect(x-44,yy-60,88,96)}}
+  g.textAlign='center';g.font='900 18px "Noto Sans KR",sans-serif';g.fillStyle='#fff';
+  g.fillText(m.phase==='show'?'별이 든 상자를 기억하세요!':m.phase==='shuffle'?'섞는 중…':m.phase==='pick'?'별 상자를 톡 고르세요!':m.win?'찾았다! 대박!':'꽝!',W/2,250)}
+ else{for(const c of m.cards){const up=c.open||c.done;g.fillStyle=up?(c.done?'#e9fbe9':'#fff6e6'):'#7b4bd1';rr(g,c.x,c.y,80,100,12);g.fill();g.lineWidth=3;g.strokeStyle=c.done?'#5cbf6a':'#2b2118';g.stroke();
+   if(up)memFace(g,c.id,c.x+40,c.y+50,t);else{g.fillStyle='#ffd54a';g.font='32px "Black Han Sans",sans-serif';g.textAlign='center';g.fillText('?',c.x+40,c.y+62)}}}
+ for(const p of apart){g.globalAlpha=Math.max(0,p.life/500);g.fillStyle=p.c;g.fillRect(p.x,p.y,5,5)}g.globalAlpha=1;
+ g.textAlign='center';g.font='26px "Black Han Sans",sans-serif';g.lineWidth=5;g.strokeStyle='#2b2118';for(const x of m.txt){g.globalAlpha=Math.max(0,1-x.t/900);const yy=x.y-x.t*.04;g.strokeText(x.text,x.x,yy);g.fillStyle=x.c;g.fillText(x.text,x.x,yy)}g.globalAlpha=1;
+ g.restore()}
+
 function cellArt(g,v,x,y,s,p,a=1,t=0){if(v===2&&p.item)icon(g,p.item,x,y,s,t);else block(g,x,y,s,p.color,a)}
 function mini(g,p,ox,oy,w,h,s){const m=p.m;let r0=99,r1=-1,c0=99,c1=-1;m.forEach((r,y)=>r.forEach((v,x)=>{if(v){r0=Math.min(r0,y);r1=Math.max(r1,y);c0=Math.min(c0,x);c1=Math.max(c1,x)}}));
  const bw=(c1-c0+1)*s,bh=(r1-r0+1)*s,sx=ox+(w-bw)/2,sy=oy+(h-bh)/2;m.forEach((r,y)=>r.forEach((v,x)=>v&&cellArt(g,v,sx+(x-c0)*s,sy+(y-r0)*s,s,p)))}
@@ -730,6 +811,7 @@ function loop(t){const dt=Math.min(50,t-last||16);last=t;
 if(aimT>0)aimT-=dt;
  if(bossFx>0)bossFx=Math.max(0,bossFx-dt);else if(bossFx<0)bossFx=Math.min(0,bossFx+dt);
  if(arch&&(state==='arch'||state==='archIntro'||state==='archEnd')){if(state==='arch')stepArch(dt);drawArch(t)}
+ if(mg&&(state==='arch'||state==='archIntro'||state==='archEnd')){if(state==='arch')stepMini(dt);drawMini(t)}
  for(const p of parts){p.life-=dt;p.x+=p.vx*dt/16;p.y+=p.vy*dt/16;p.vy+=.3*dt/16}parts=parts.filter(p=>p.life>0);
  for(const f of floats)f.t+=dt;floats=floats.filter(f=>f.t<1100);for(const p of planes)p.t+=dt;planes=planes.filter(p=>p.t<520);
  shake*=.86;draw(t);if(scn)drawScene(t);requestAnimationFrame(loop)}
