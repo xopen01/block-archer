@@ -117,7 +117,7 @@ const SH={I3:[[0,0,0],[1,1,1],[0,0,0]],V3:[[1,0],[1,1]],T4:[[0,1,0],[1,1,1],[0,0
 const GEM='#59e0ff',STONE='#8a8f96',BOSS_COL=['#7b4bd1','#4f7d66','#d1443a'],NEWS={3:'첫 보스 등장!',4:'돌 블록 등장! 줄로는 안 깨지고 폭탄·비행기·색깔로 깨요',5:'활쏘기 과녁이 움직여요',6:'돌 마왕: 블록을 돌로 굳혀요',7:'블록 수가 더 빠듯해져요',8:'공중에도 보석이 박혀 있어요',9:'성난 보스: 공격이 잦아요',10:'단단한 보석: 두 번 맞아야 깨져요',12:'괴물이 더 작아지고 빨라져요'},COL={I3:'#c9774a',V3:'#8fb35a',T4:'#d9a441',O4:'#5b8fb0',L4:'#b5655f',U5:'#4fa39a',P5:'#a8875a'},JUNK='#6d6257';
 const ITEMS=['bomb','rain','plane'],NAME={bomb:'펑!',rain:'색깔 싹!',plane:'비행기 출동!'},KOR={bomb:'폭탄',rain:'색깔',plane:'비행기'};
 let board,cur,hold,canHold,queue,bag,score,lines,level,best=0,state='title',busy=false,acc=0,lockT=0,lockN=0,shake=0,since=0,muted=false;
-let parts=[],floats=[],planes=[],flash=[],inv={bomb:0,rain:0,plane:0},pendingArch=false,gT=0,arch=null,dropped=0,autoLeft=0,stageLines=0,pendingStage=false,stype='gem',bossKind=0,bossHP=0,bossMax=0,bossT=0,bossFx=0,combo=0,feverG=0,feverT=0,pidSeq=0,stageUsed=0,stageLimit=0,ammo=3,shots=[],target=null,targetDirty=true,targetAge=0,riseT=0,aimCol=-1,aimT=0;
+let parts=[],floats=[],planes=[],flash=[],inv={bomb:0,rain:0,plane:0},pendingArch=false,gT=0,arch=null,dropped=0,autoLeft=0,stageLines=0,pendingStage=false,stype='gem',bossKind=0,bossHP=0,bossMax=0,bossT=0,bossFx=0,combo=0,feverG=0,feverT=0,pidSeq=0,stageUsed=0,stageLimit=0,ammo=2,shots=[],target=null,targetDirty=true,targetAge=0,riseT=0,aimCol=-1,aimT=0;
 const AMMO_MAX=3,FINAL=100;
 const ARCH_EVERY=20;
 try{best=+localStorage.getItem('itetris-best')||0}catch(e){}
